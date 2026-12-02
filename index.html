@@ -132,6 +132,8 @@ details p{padding-bottom:18px}
 .res{background:var(--o);color:#fff}
 .res .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .res p.lead{margin-top:16px;font-size:18px;max-width:44ch}
+.res-wa{margin-top:26px;background:#ffffff1f;border:2px solid #ffffff55;border-radius:20px;padding:20px 22px}
+.res-wa p{font-weight:700;font-size:17px;margin-bottom:14px}
 .res .note{margin-top:18px;font-size:15px;opacity:.92}
 form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .f{display:grid;gap:6px}
@@ -383,6 +385,10 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
       <h2>Reserva tu plaza</h2>
       <p class="lead">Déjanos tus datos y te escribimos para confirmar la plaza y el pago. Si el encuentro ya está lleno, te apuntamos el primero de la lista para el siguiente.</p>
       <p class="note">Sin pagos en la web: te confirmamos todo personalmente.</p>
+      <div class="res-wa">
+        <p>¿Tienes dudas o prefieres reservar por WhatsApp?</p>
+        <a class="btn btn-wa" href="https://wa.me/34616094587?text=Hola%2C%20quiero%20info%20sobre%20los%20encuentros%20de%20The%20Vibes" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6S22.1 26.4 16 26.4zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.2 3.5 1 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg>Escríbenos por WhatsApp</a>
+      </div>
     </div>
     <form id="form" novalidate>
       <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
