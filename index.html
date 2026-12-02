@@ -12,10 +12,10 @@
 /* VOICE occasion: warm, social, a night out in Barcelona
    IDEA a retro event ticket: the next encuentro is an entrada you tear off
    PICTURE dinner photo in a 70s arch beside the ticket for the next encuentro
-   COLOUR brand burnt orange #C2471E dominant, plum #5D4954 support, gold #C29C3D + duck yellow accents, off-white #F2F2F2
+   COLOUR brand burnt orange #9E3B22 dominant, plum #6E2A17 support, gold #C29C3D + duck yellow accents, off-white #F6EDE3
    TYPE DM Serif Display + DM Sans
    LAYOUT laptop: title across top, arch photo + ticket below; phone: title, photo, ticket */
-:root{color-scheme:light;--o:#C2471E;--o2:#a83c17;--plum:#8E3212;--plum2:#fff;--gold:#C29C3D;--duck:#FFD66B;--bg:#F2F2F2;--ink:#231a1e;--paper:#fffaf3}
+:root{color-scheme:light;--o:#9E3B22;--o2:#7F2E1A;--plum:#6E2A17;--plum2:#fff;--gold:#C29C3D;--duck:#E8C58A;--bg:#F6EDE3;--ink:#2E1A12;--paper:#FFFBF6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -67,7 +67,7 @@ nav .btn{min-height:42px;padding:8px 20px}
 .t-rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin-top:16px;font-size:16px}
 .t-rows dt{color:var(--plum);font-weight:700;white-space:nowrap}
 .t-rows dd{margin:0}
-.t-foot{border-top:3px dashed #d9cbbd;padding:18px 26px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.t-foot{border-top:3px dashed #D8C6B4;padding:18px 26px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .price{font-family:"DM Serif Display",Georgia,serif;font-size:40px;line-height:1;color:var(--ink);white-space:nowrap}
 .price small{font-family:"DM Sans",sans-serif;font-size:14px;color:var(--plum);display:block;margin-top:4px}
 .alt{font-size:14px;color:var(--plum);margin-top:8px}
@@ -75,7 +75,7 @@ nav .btn{min-height:42px;padding:8px 20px}
 .seats{font-size:14px;color:var(--plum);margin-top:8px}
 .seats b{color:var(--o)}
 .evs{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px;max-width:980px}
-.ev{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 6px 0 #8e3212}
+.ev{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 6px 0 #5E2213}
 .ev-date{background:var(--o);color:#fff;border-radius:12px;width:72px;padding:8px 0;text-align:center;line-height:1;text-transform:uppercase;font-size:13px;font-weight:700}
 .ev-date b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;margin-bottom:4px}
 .ev-info h3{font-size:clamp(19px,2vw,24px);color:var(--o)}
@@ -89,7 +89,7 @@ nav .btn{min-height:42px;padding:8px 20px}
 .enc h2{color:#fff}
 .enc .intro{color:#fff;opacity:.95}
 .tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);margin-top:34px;align-items:stretch}
-.tickets .ticket{display:flex;flex-direction:column;box-shadow:0 12px 0 #8e3212}
+.tickets .ticket{display:flex;flex-direction:column;box-shadow:0 12px 0 #5E2213}
 .tickets .t-top{flex:1}
 @media(max-width:1000px){.tickets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.tickets{grid-template-columns:minmax(0,1fr)}}
@@ -118,16 +118,16 @@ nav.solid{background:var(--o)}
 .tl-time{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,3.4vw,42px);color:var(--o);line-height:1.1;margin-top:8px;white-space:nowrap}
 .tl-name{font-weight:700;color:var(--plum);font-size:clamp(14px,1.4vw,17px)}
 .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:26px}
-.step{background:#fff;border-radius:20px;padding:22px;border:2px solid #e6dcd3}
+.step{background:#fff;border-radius:20px;padding:22px;border:2px solid #E6D6C6}
 .step h3{margin:0;font-size:22px;color:var(--plum)}
 .step .st{color:var(--o)}
 .step p{margin-top:8px}
 @media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr);gap:10px}.step{padding:16px 18px}.step h3{font-size:19px}.tl-stop svg{width:52px;height:52px}.tl::before{top:26px}}
 /* talleres */
-.talleres{background:#FCE3D3;color:var(--ink)}
+.talleres{background:#EFDDC9;color:var(--ink)}
 .talleres h2{color:var(--o)}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.tcard{background:#fff;border-radius:20px;padding:24px;box-shadow:0 6px 0 #f3c9b0;display:flex;flex-direction:column;gap:10px}
+.tcard{background:#fff;border-radius:20px;padding:24px;box-shadow:0 6px 0 #DCC2A8;display:flex;flex-direction:column;gap:10px}
 .tcard .ico{width:56px;height:56px;border-radius:50%;background:var(--o);display:grid;place-items:center}
 .tcard .ico svg{width:30px;height:30px}
 .talleres .intro{color:var(--ink)}
@@ -139,7 +139,7 @@ nav.solid{background:var(--o)}
 .tview{position:relative}
 .tcard.clone{display:none}
 .tdots{display:none;justify-content:center;gap:6px;margin-top:4px}
-.tdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:#e9b9a0;cursor:pointer;transition:width .2s}
+.tdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:#D9B79C;cursor:pointer;transition:width .2s}
 .tdots button.on{width:22px;background:var(--o)}
 @media(max-width:640px){
 .tview{overflow:hidden;margin-inline:calc(-1*max(5vw,16px))}
@@ -183,7 +183,7 @@ form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(2
 .f{display:grid;gap:6px}
 .f.full{grid-column:1/-1}
 label{font-weight:700;font-size:15px}
-input,select,textarea{font:16px/1.4 "DM Sans",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #d9cbbd;background:#fff;color:var(--ink);width:100%}
+input,select,textarea{font:16px/1.4 "DM Sans",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #D8C6B4;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:84px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
 .check input{width:22px;height:22px;flex:none;margin-top:1px}
@@ -193,8 +193,8 @@ form .btn{grid-column:1/-1}
 @media(max-width:820px){.res .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 /* footer */
-footer{background:#FCE3D3;color:var(--ink);padding:0 max(5vw,16px) 28px}
-.f-cta{max-width:1240px;margin:0 auto;transform:translateY(-50%);background:var(--duck);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 10px 0 #e0b84f}
+footer{background:#EFDDC9;color:var(--ink);padding:0 max(5vw,16px) 28px}
+.f-cta{max-width:1240px;margin:0 auto;transform:translateY(-50%);background:var(--duck);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,32px) clamp(22px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 10px 0 #C9A46A}
 .f-cta h3{font-size:clamp(24px,3vw,34px);color:var(--o)}
 .f-cta p{margin-top:4px;font-size:16px}
 .btn-wa{background:#1f8f4e;color:#fff;gap:10px}
@@ -208,7 +208,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:3px}
 .f-contact a{display:inline-flex;align-items:center;gap:8px}
 .f-contact svg{width:18px;height:18px;color:#1f8f4e}
-.legal{max-width:1240px;margin:36px auto 0;padding-right:72px;padding-top:18px;border-top:1px solid #c2471e33;font-size:14px;opacity:.9;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.legal{max-width:1240px;margin:36px auto 0;padding-right:72px;padding-top:18px;border-top:1px solid #9E3B2233;font-size:14px;opacity:.9;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .legal .duck{width:22px;height:19px;vertical-align:-3px;margin-right:6px}
 .res{padding-bottom:clamp(90px,10vw,130px)}
 @media(max-width:900px){.f-main{grid-template-columns:repeat(2,minmax(0,1fr))}.f-brand{grid-column:1/-1}}
@@ -287,9 +287,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     <h2>Así es una noche The Vibes</h2>
     <p class="intro">Cada mes elegimos un taller y un restaurante. Tú solo tienes que reservar y aparecer con ganas de pasarlo bien.</p>
     <div class="tl">
-      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><path d="M22 44h20l-3-16H25z" fill="#FFD66B"/><rect x="27" y="18" width="10" height="10" rx="2" fill="#fff"/></svg><span class="tl-time">19:00</span><span class="tl-name">El taller</span></div>
-      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><circle cx="32" cy="36" r="14" fill="#fff"/><circle cx="32" cy="36" r="9" fill="#FFD66B"/><path d="M14 20v26M50 20v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">20:45</span><span class="tl-name">La cena</span></div>
-      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD66B"/><path d="M19 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#C2471E"/><path d="M34 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#C2471E"/><path d="M24.5 33v12M39.5 33v12M20 46h9M35 46h9" stroke="#C2471E" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">23:00</span><span class="tl-name">Brindis final</span></div>
+      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#9E3B22"/><path d="M22 44h20l-3-16H25z" fill="#E8C58A"/><rect x="27" y="18" width="10" height="10" rx="2" fill="#fff"/></svg><span class="tl-time">19:00</span><span class="tl-name">El taller</span></div>
+      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#9E3B22"/><circle cx="32" cy="36" r="14" fill="#fff"/><circle cx="32" cy="36" r="9" fill="#E8C58A"/><path d="M14 20v26M50 20v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">20:45</span><span class="tl-name">La cena</span></div>
+      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#E8C58A"/><path d="M19 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#9E3B22"/><path d="M34 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#9E3B22"/><path d="M24.5 33v12M39.5 33v12M20 46h9M35 46h9" stroke="#9E3B22" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">23:00</span><span class="tl-name">Brindis final</span></div>
     </div>
     <div class="timeline">
       <div class="step"><h3>El taller</h3><p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p></div>
@@ -305,55 +305,55 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     <p class="intro">Cambiamos de taller para que siempre haya algo nuevo que probar. Estos son los que vamos haciendo.</p>
     <div class="tview"><div class="tgrid">
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="12" width="14" height="16" rx="4" fill="#FFD66B"/><rect x="13" y="5" width="6" height="7" rx="1.5" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="12" width="14" height="16" rx="4" fill="#E8C58A"/><rect x="13" y="5" width="6" height="7" rx="1.5" fill="#fff"/></svg></div>
         <h3>Crea tu perfume</h3>
         <p>Descubres cómo se compone un perfume y mezclas tu propia fragancia a partir de aceites esenciales.</p>
         <span class="lleva">Te llevas: 10 ml de tu perfume</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21h20l-3 6H9z" fill="#fff"/><path d="M10 21 13 7h6l3 14z" fill="#FFD66B"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21h20l-3 6H9z" fill="#fff"/><path d="M10 21 13 7h6l3 14z" fill="#E8C58A"/></svg></div>
         <h3>Aprende a hacer magia</h3>
         <p>Un mago te enseña los secretos de un par de juegos de magia y, después de la cena, te deja con la boca abierta en su espectáculo.</p>
         <span class="lleva">Te llevas: tus primeros trucos</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 12h18l-2 16H9z" fill="#FFD66B"/><path d="M12 12c0-5 8-5 8 0" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="16" cy="20" r="3" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 12h18l-2 16H9z" fill="#E8C58A"/><path d="M12 12c0-5 8-5 8 0" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="16" cy="20" r="3" fill="#fff"/></svg></div>
         <h3>Pinta tu tote bag</h3>
         <p>Con pinturas textiles, plantillas y pinceles conviertes una bolsa de tela en algo que solo tienes tú.</p>
         <span class="lleva">Te llevas: tu tote bag pintada</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h18l-9 11z" fill="#FFD66B"/><path d="M16 18v8M11 27h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="7" r="3" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h18l-9 11z" fill="#E8C58A"/><path d="M16 18v8M11 27h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="7" r="3" fill="#fff"/></svg></div>
         <h3>Masterclass de cócteles</h3>
         <p>Un bartender os enseña a preparar dos o tres cócteles de autor, y os los tomáis en la cena.</p>
         <span class="lleva">Te llevas: las recetas para repetirlos en casa</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="13" width="14" height="14" rx="3" fill="#FFD66B"/><path d="M16 13V9" stroke="#fff" stroke-width="2"/><path d="M16 3c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6z" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="13" width="14" height="14" rx="3" fill="#E8C58A"/><path d="M16 13V9" stroke="#fff" stroke-width="2"/><path d="M16 3c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6z" fill="#fff"/></svg></div>
         <h3>Velas de soja</h3>
         <p>Eliges el aroma y el recipiente, y preparas tu vela con cera de soja natural.</p>
         <span class="lleva">Te llevas: tu vela aromática</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="16" rx="2" fill="#fff"/><circle cx="12" cy="17" r="4" fill="#FFD66B"/><path d="M17 23l5-7 4 7z" fill="#FFD66B"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="16" rx="2" fill="#fff"/><circle cx="12" cy="17" r="4" fill="#E8C58A"/><path d="M17 23l5-7 4 7z" fill="#E8C58A"/></svg></div>
         <h3>Acuarela</h3>
         <p>Aprendes las técnicas básicas y pintas tu propia postal de un rincón de Barcelona.</p>
         <span class="lleva">Te llevas: tu acuarela</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12c0 8-2 12-6 12s-6-4-6-12z" fill="#FFD66B"/><path d="M16 16v9M11 27h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12c0 8-2 12-6 12s-6-4-6-12z" fill="#E8C58A"/><path d="M16 16v9M11 27h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
         <h3>Masterclass y cata de vino</h3>
         <p>Un sumiller te enseña a catar: cómo mirar, oler y probar un vino. Después, cada copa marida con la cena.</p>
         <span class="lleva">Te llevas: lo necesario para elegir vino con criterio</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="none" stroke="#FFD66B" stroke-width="3"/><path d="M12 7l4-4 4 4-4 4z" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="none" stroke="#E8C58A" stroke-width="3"/><path d="M12 7l4-4 4 4-4 4z" fill="#fff"/></svg></div>
         <h3>Haz tus joyas</h3>
         <p>Con cuentas, cadenas y piezas metálicas diseñas y montas tus pendientes o tu pulsera.</p>
         <span class="lleva">Te llevas: tus joyas hechas a mano</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="4" fill="#FFD66B"/><rect x="9" y="9" width="14" height="6" rx="2" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="4" fill="#E8C58A"/><rect x="9" y="9" width="14" height="6" rx="2" fill="#fff"/></svg></div>
         <h3>Masterclass de cosmética</h3>
         <p>Una cosmetóloga te cuenta cómo funciona la piel, qué ingredientes le sientan bien y cómo leer la etiqueta de lo que te pones cada día. Luego pasáis a la práctica y preparas tu propio cosmético.</p>
         <span class="lleva">Te llevas: un pequeño cosmético hecho por ti</span>
