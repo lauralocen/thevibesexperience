@@ -105,6 +105,10 @@ nav .btn{min-height:42px;padding:8px 20px}
 .tcard .lleva{margin-top:auto;font-size:14px;color:var(--plum);font-weight:700}
 @media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tgrid::-webkit-scrollbar{display:none}.tcard{flex:0 0 80%;scroll-snap-align:center}.tdots{display:flex}}
+.tdots{display:none;justify-content:center;gap:6px;margin-top:4px}
+.tdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:#e9b9a0;cursor:pointer;transition:width .2s}
+.tdots button.on{width:22px;background:var(--o)}
 /* incluye */
 .inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .inc h2{color:var(--o)}
@@ -369,6 +373,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
         <span class="lleva">Te llevas: un pequeño cosmético hecho por ti</span>
       </div>
     </div>
+    <div class="tdots" id="tdots" aria-label="Talleres"></div>
   </div>
 </section>
 
@@ -459,6 +464,16 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 
 <script>
 {
+  const tg=document.querySelector('.tgrid'), td=document.getElementById('tdots');
+  if(tg&&td){
+    const cards=[...tg.children];
+    td.innerHTML=cards.map((c,i)=>'<button type="button" aria-label="Taller '+(i+1)+'"></button>').join('');
+    const dots=[...td.children];
+    const upd=()=>{const w=cards[0].offsetWidth+14;const k=Math.round(tg.scrollLeft/w);dots.forEach((d,n)=>d.classList.toggle('on',n===k))};
+    dots.forEach((d,n)=>d.addEventListener('click',()=>cards[n].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));
+    tg.addEventListener('scroll',upd,{passive:true}); upd();
+  }
+
   document.querySelectorAll('[data-enc]').forEach(a=>a.addEventListener('click',()=>{const sel=document.getElementById('taller');for(const o of sel.options){if(o.text.startsWith(a.dataset.enc)){sel.value=o.value}}}));
   const f = document.getElementById('form');
   const ok = document.getElementById('ok');
