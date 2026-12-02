@@ -114,7 +114,11 @@ nav.solid{background:var(--o)}
 .tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;text-align:center}
 .tl::before{content:"";position:absolute;top:32px;left:16.66%;right:16.66%;height:4px;border-radius:2px;background:var(--o)}
 .tl-stop{position:relative;display:flex;flex-direction:column;align-items:center}
-.tl-stop svg{width:64px;height:64px;border:5px solid var(--bg);border-radius:50%;box-sizing:content-box;margin-top:-5px}
+.tl-ico{width:64px;height:64px;border-radius:50%;background:var(--o);color:var(--bg);display:grid;place-items:center;border:5px solid var(--bg);box-sizing:content-box;margin-top:-5px}
+.tl-ico svg{width:32px;height:32px}
+.tl-stop:last-child .tl-ico{background:var(--duck);color:var(--o)}
+.tl-ico .ac{stroke:var(--duck)}
+.tl-stop:last-child .tl-ico .ac{stroke:var(--o)}
 .tl-time{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,3.4vw,42px);color:var(--o);line-height:1.1;margin-top:8px;white-space:nowrap}
 .tl-name{font-weight:700;color:var(--plum);font-size:clamp(14px,1.4vw,17px)}
 .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:26px}
@@ -122,14 +126,15 @@ nav.solid{background:var(--o)}
 .step h3{margin:0;font-size:22px;color:var(--plum)}
 .step .st{color:var(--o)}
 .step p{margin-top:8px}
-@media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr);gap:10px}.step{padding:16px 18px}.step h3{font-size:19px}.tl-stop svg{width:52px;height:52px}.tl::before{top:26px}}
+@media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr);gap:10px}.step{padding:16px 18px}.step h3{font-size:19px}.tl-ico{width:52px;height:52px}.tl-ico svg{width:26px;height:26px}.tl::before{top:26px}}
 /* talleres */
 .talleres{background:#EFDDC9;color:var(--ink)}
 .talleres h2{color:var(--o)}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
 .tcard{background:#fff;border-radius:20px;padding:24px;box-shadow:0 6px 0 #DCC2A8;display:flex;flex-direction:column;gap:10px}
-.tcard .ico{width:56px;height:56px;border-radius:50%;background:var(--o);display:grid;place-items:center}
-.tcard .ico svg{width:30px;height:30px}
+.tcard .ico{width:58px;height:58px;border-radius:50%;background:var(--bg);border:1px solid #E2CDB6;color:var(--o);display:grid;place-items:center}
+.tcard .ico svg{width:32px;height:32px}
+.ico .ac,.tl-ico .ac{stroke:#B8893F}
 .talleres .intro{color:var(--ink)}
 .tcard h3{font-size:22px;color:var(--o)}
 .tcard p{font-size:15.5px;opacity:.92}
@@ -287,9 +292,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     <h2>Así es una noche The Vibes</h2>
     <p class="intro">Cada mes elegimos un taller y un restaurante. Tú solo tienes que reservar y aparecer con ganas de pasarlo bien.</p>
     <div class="tl">
-      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#9E3B22"/><path d="M22 44h20l-3-16H25z" fill="#E8C58A"/><rect x="27" y="18" width="10" height="10" rx="2" fill="#fff"/></svg><span class="tl-time">19:00</span><span class="tl-name">El taller</span></div>
-      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#9E3B22"/><circle cx="32" cy="36" r="14" fill="#fff"/><circle cx="32" cy="36" r="9" fill="#E8C58A"/><path d="M14 20v26M50 20v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">20:45</span><span class="tl-name">La cena</span></div>
-      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#E8C58A"/><path d="M19 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#9E3B22"/><path d="M34 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#9E3B22"/><path d="M24.5 33v12M39.5 33v12M20 46h9M35 46h9" stroke="#9E3B22" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">23:00</span><span class="tl-name">Brindis final</span></div>
+      <div class="tl-stop"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8.5 8.5H6.5v-4.5z"/><path class="ac" d="M12.5 6.5l5 5"/><path class="ac" d="M4 20h16"/></svg></span><span class="tl-time">19:00</span><span class="tl-name">El taller</span></div>
+      <div class="tl-stop"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="4.8"/><path d="M4 4.5v5.5a1.5 1.5 0 0 0 3 0V4.5M5.5 10v9.5"/><path d="M19.5 4.5c-1.6 1.1-2 3.1-2 6h2v9"/></svg></span><span class="tl-time">20:45</span><span class="tl-name">La cena</span></div>
+      <div class="tl-stop"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5h6c0 3.6-1 6-3 6s-3-2.4-3-6z"/><path d="M7.5 11v7.5M5.5 18.5h4"/><path d="M13.5 5h6c0 3.6-1 6-3 6s-3-2.4-3-6z"/><path d="M16.5 11v7.5M14.5 18.5h4"/><path class="ac" d="M12 1.8v1.7M9.8 2.4l.8 1.2M14.2 2.4l-.8 1.2"/></svg></span><span class="tl-time">23:00</span><span class="tl-name">Brindis final</span></div>
     </div>
     <div class="timeline">
       <div class="step"><h3>El taller</h3><p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p></div>
@@ -305,55 +310,55 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     <p class="intro">Cambiamos de taller para que siempre haya algo nuevo que probar. Estos son los que vamos haciendo.</p>
     <div class="tview"><div class="tgrid">
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="12" width="14" height="16" rx="4" fill="#E8C58A"/><rect x="13" y="5" width="6" height="7" rx="1.5" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="10" height="11" rx="3"/><path d="M10 9V6.5h4V9M9.5 4.5h5"/><path d="M18 5l1.8-.9M18 7l1.9.4"/><path class="ac" d="M9.5 14.5h5"/></svg></div>
         <h3>Crea tu perfume</h3>
         <p>Descubres cómo se compone un perfume y mezclas tu propia fragancia a partir de aceites esenciales.</p>
         <span class="lleva">Te llevas: 10 ml de tu perfume</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21h20l-3 6H9z" fill="#fff"/><path d="M10 21 13 7h6l3 14z" fill="#E8C58A"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.5h15"/><path d="M7.5 18.5V9.5h9v9"/><path class="ac" d="M7.5 13h9"/><path d="M15.5 6.5l3.5-3"/><path class="ac" d="M6 3.5v3M4.5 5h3"/></svg></div>
         <h3>Aprende a hacer magia</h3>
         <p>Un mago te enseña los secretos de un par de juegos de magia y, después de la cena, te deja con la boca abierta en su espectáculo.</p>
         <span class="lleva">Te llevas: tus primeros trucos</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 12h18l-2 16H9z" fill="#E8C58A"/><path d="M12 12c0-5 8-5 8 0" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="16" cy="20" r="3" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9.5 9V7a2.5 2.5 0 0 1 5 0v2"/><path class="ac" d="M9 15.5c1.5-1.6 4.5 1.6 6 0"/></svg></div>
         <h3>Pinta tu tote bag</h3>
         <p>Con pinturas textiles, plantillas y pinceles conviertes una bolsa de tela en algo que solo tienes tú.</p>
         <span class="lleva">Te llevas: tu tote bag pintada</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h18l-9 11z" fill="#E8C58A"/><path d="M16 18v8M11 27h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="7" r="3" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14l-7 8z"/><path d="M12 13v7M8.5 20h7"/><path class="ac" d="M7.3 7.6h9.4"/><circle class="ac" cx="16.5" cy="4" r="1.3"/></svg></div>
         <h3>Masterclass de cócteles</h3>
         <p>Un bartender os enseña a preparar dos o tres cócteles de autor, y os los tomáis en la cena.</p>
         <span class="lleva">Te llevas: las recetas para repetirlos en casa</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="13" width="14" height="14" rx="3" fill="#E8C58A"/><path d="M16 13V9" stroke="#fff" stroke-width="2"/><path d="M16 3c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6z" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="11" width="8" height="9" rx="1.8"/><path d="M12 11V9.2"/><path class="ac" d="M12 3.5c1.7 1.9 1.7 3.6 0 4.8-1.7-1.2-1.7-2.9 0-4.8z"/></svg></div>
         <h3>Velas de soja</h3>
         <p>Eliges el aroma y el recipiente, y preparas tu vela con cera de soja natural.</p>
         <span class="lleva">Te llevas: tu vela aromática</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="16" rx="2" fill="#fff"/><circle cx="12" cy="17" r="4" fill="#E8C58A"/><path d="M17 23l5-7 4 7z" fill="#E8C58A"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a8 8 0 1 0 0 16c1.3 0 1.8-.9 1.3-1.9-.6-1.2.2-2.6 1.6-2.6H17a3 3 0 0 0 3-3C20 7.6 16.4 4 12 4z"/><circle class="ac" cx="8" cy="11.2" r="1"/><circle class="ac" cx="10.8" cy="7.8" r="1"/><circle class="ac" cx="15" cy="8.4" r="1"/></svg></div>
         <h3>Acuarela</h3>
         <p>Aprendes las técnicas básicas y pintas tu propia postal de un rincón de Barcelona.</p>
         <span class="lleva">Te llevas: tu acuarela</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12c0 8-2 12-6 12s-6-4-6-12z" fill="#E8C58A"/><path d="M16 16v9M11 27h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8c0 4.6-1.4 7.5-4 7.5S8 8.1 8 3.5z"/><path class="ac" d="M8.5 6.6h7"/><path d="M12 11v8.5M8.5 19.5h7"/></svg></div>
         <h3>Masterclass y cata de vino</h3>
         <p>Un sumiller te enseña a catar: cómo mirar, oler y probar un vino. Después, cada copa marida con la cena.</p>
         <span class="lleva">Te llevas: lo necesario para elegir vino con criterio</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="none" stroke="#E8C58A" stroke-width="3"/><path d="M12 7l4-4 4 4-4 4z" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path class="ac" d="M9.6 7.6L12 10l2.4-2.4L13 5.5h-2z"/></svg></div>
         <h3>Haz tus joyas</h3>
         <p>Con cuentas, cadenas y piezas metálicas diseñas y montas tus pendientes o tu pulsera.</p>
         <span class="lleva">Te llevas: tus joyas hechas a mano</span>
       </div>
       <div class="tcard">
-        <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="4" fill="#E8C58A"/><rect x="9" y="9" width="14" height="6" rx="2" fill="#fff"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10.5" width="12" height="9.5" rx="2.5"/><rect x="7.2" y="6.5" width="9.6" height="4" rx="1"/><path class="ac" d="M12 13c-1.6 1-1.6 3.1 0 4.2 1.6-1.1 1.6-3.2 0-4.2z"/></svg></div>
         <h3>Masterclass de cosmética</h3>
         <p>Una cosmetóloga te cuenta cómo funciona la piel, qué ingredientes le sientan bien y cómo leer la etiqueta de lo que te pones cada día. Luego pasáis a la práctica y preparas tu propio cosmético.</p>
         <span class="lleva">Te llevas: un pequeño cosmético hecho por ti</span>
