@@ -82,13 +82,25 @@ nav .btn{min-height:42px;padding:8px 20px}
 .tickets .t-top{flex:1}
 @media(max-width:1000px){.tickets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.tickets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.hero{padding:0;position:relative}
+.hero-grid{display:block;position:relative;min-height:calc(100svh - 56px);max-width:none}
+.hero .arch{position:absolute;inset:0;border:0;border-radius:0;aspect-ratio:auto;height:100%}
+.hero-grid>div:first-child{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:90px max(5vw,16px) 28px;background:linear-gradient(to bottom,rgba(58,26,12,0),rgba(58,26,12,.78) 38%,rgba(58,26,12,.92))}
+.hero h1{font-size:34px}
+.hero .lead{font-size:16px;margin-top:12px}
+.ctas{margin-top:18px}
+.ctas .btn-line{display:none}
+.lead-more{display:none}
+}
 /* how */
 .how h2{color:var(--o)}
 .intro{max-width:60ch;margin-top:14px;font-size:17px}
 .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:36px}
 .step{background:#fff;border-radius:22px;padding:26px;border:2px solid #e6dcd3}
 .step .time{font-family:Shrikhand,Georgia,serif;font-size:clamp(36px,4vw,48px);color:var(--o);line-height:1;white-space:nowrap}
-.step h3{margin-top:14px;font-size:24px;color:var(--plum)}
+.when{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.step h3{margin:0;font-size:24px;color:var(--plum)}
 .step p{margin-top:10px}
 .step svg{width:64px;height:64px;margin-bottom:14px}
 @media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr)}}
@@ -199,7 +211,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   <div class="wrap hero-grid">
     <div>
       <h1>Di hola a nuevas experiencias. Di hola a conocer a gente nueva.</h1>
-      <p class="lead">Un taller creativo y una cena en un rincón de Barcelona que aún no conoces. Vienes solo o con amigos y te vas con algo hecho por ti y con gente nueva en la mesa.</p>
+      <p class="lead">Un taller creativo y una cena en un rincón de Barcelona que aún no conoces.<span class="lead-more"> Vienes solo o con amigos y te vas con algo hecho por ti y con gente nueva en la mesa.</span></p>
       <div class="ctas">
         <a class="btn btn-duck" href="#encuentros">Ver próximos encuentros</a>
         <a class="btn btn-line" href="#como-funciona">Cómo funciona</a>
@@ -295,20 +307,17 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     <div class="timeline">
       <div class="step">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><path d="M22 44h20l-3-16H25z" fill="#FFD66B"/><rect x="27" y="18" width="10" height="10" rx="2" fill="#fff"/><path d="M25 28h14" stroke="#5D4954" stroke-width="2.5"/></svg>
-        <div class="time">19:00</div>
-        <h3>El taller</h3>
-        <p>Hora y media creando con las manos y una copa de vino o agua, guiados por alguien que sabe de verdad. No hace falta experiencia: todo el material está en la mesa.</p>
+        <div class="when"><span class="time">19:00</span><h3>El taller</h3></div>
+        <p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><circle cx="32" cy="36" r="14" fill="#fff"/><circle cx="32" cy="36" r="9" fill="#FFD66B"/><path d="M14 20v26M50 20v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-        <div class="time">20:45</div>
-        <h3>La cena</h3>
+        <div class="when"><span class="time">20:45</span><h3>La cena</h3></div>
         <p>Pasamos a la mesa en un restaurante que vale la pena descubrir. Menú cerrado pensado para compartir, con una bebida y agua incluidas.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><circle cx="23" cy="28" r="7" fill="#FFD66B"/><circle cx="41" cy="28" r="7" fill="#fff"/><path d="M12 48c2-8 7-11 11-11s9 3 11 11zM30 48c2-8 7-11 11-11s9 3 11 11z" fill="#fff"/></svg>
-        <div class="time">Después</div>
-        <h3>La comunidad</h3>
+        <div class="when"><span class="time">Después</span><h3>La comunidad</h3></div>
         <p>Entras en el grupo de The Vibers: avisos de los próximos encuentros antes que nadie y planes con la gente que conociste.</p>
       </div>
     </div>
