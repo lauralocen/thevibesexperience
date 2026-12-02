@@ -101,14 +101,18 @@ nav.solid{background:var(--o)}
 /* how */
 .how h2{color:var(--o)}
 .intro{max-width:60ch;margin-top:14px;font-size:17px}
-.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:36px}
-.step{background:#fff;border-radius:22px;padding:26px;border:2px solid #e6dcd3}
-.step .time{font-family:Shrikhand,Georgia,serif;font-size:clamp(36px,4vw,48px);color:var(--o);line-height:1;white-space:nowrap}
-.when{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.step h3{margin:0;font-size:24px;color:var(--plum)}
-.step p{margin-top:10px}
-.step svg{width:64px;height:64px;margin-bottom:14px}
-@media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr)}}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;text-align:center}
+.tl::before{content:"";position:absolute;top:32px;left:16.66%;right:16.66%;height:4px;border-radius:2px;background:var(--o)}
+.tl-stop{position:relative;display:flex;flex-direction:column;align-items:center}
+.tl-stop svg{width:64px;height:64px;border:5px solid var(--bg);border-radius:50%;box-sizing:content-box;margin-top:-5px}
+.tl-time{font-family:Shrikhand,Georgia,serif;font-size:clamp(26px,3.4vw,42px);color:var(--o);line-height:1.1;margin-top:8px;white-space:nowrap}
+.tl-name{font-weight:700;color:var(--plum);font-size:clamp(14px,1.4vw,17px)}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:26px}
+.step{background:#fff;border-radius:20px;padding:22px;border:2px solid #e6dcd3}
+.step h3{margin:0;font-size:22px;color:var(--plum)}
+.step .st{color:var(--o)}
+.step p{margin-top:8px}
+@media(max-width:760px){.timeline{grid-template-columns:minmax(0,1fr);gap:10px}.step{padding:16px 18px}.step h3{font-size:19px}.tl-stop svg{width:52px;height:52px}.tl::before{top:26px}}
 /* talleres */
 .talleres{background:#FCE3D3;color:var(--ink)}
 .talleres h2{color:var(--o)}
@@ -316,22 +320,15 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   <div class="wrap">
     <h2>Así es una noche The Vibes</h2>
     <p class="intro">Cada mes elegimos un taller y un restaurante. Tú solo tienes que reservar y aparecer con ganas de pasarlo bien.</p>
+    <div class="tl">
+      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><path d="M22 44h20l-3-16H25z" fill="#FFD66B"/><rect x="27" y="18" width="10" height="10" rx="2" fill="#fff"/></svg><span class="tl-time">19:00</span><span class="tl-name">El taller</span></div>
+      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><circle cx="32" cy="36" r="14" fill="#fff"/><circle cx="32" cy="36" r="9" fill="#FFD66B"/><path d="M14 20v26M50 20v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">20:45</span><span class="tl-name">La cena</span></div>
+      <div class="tl-stop"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD66B"/><path d="M19 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#C2471E"/><path d="M34 16h11l-1 12a4.5 4.5 0 0 1-9 0z" fill="#C2471E"/><path d="M24.5 33v12M39.5 33v12M20 46h9M35 46h9" stroke="#C2471E" stroke-width="3" stroke-linecap="round"/></svg><span class="tl-time">23:00</span><span class="tl-name">Brindis final</span></div>
+    </div>
     <div class="timeline">
-      <div class="step">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><path d="M22 44h20l-3-16H25z" fill="#FFD66B"/><rect x="27" y="18" width="10" height="10" rx="2" fill="#fff"/><path d="M25 28h14" stroke="#5D4954" stroke-width="2.5"/></svg>
-        <div class="when"><span class="time">19:00</span><h3>El taller</h3></div>
-        <p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p>
-      </div>
-      <div class="step">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><circle cx="32" cy="36" r="14" fill="#fff"/><circle cx="32" cy="36" r="9" fill="#FFD66B"/><path d="M14 20v26M50 20v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-        <div class="when"><span class="time">20:45</span><h3>La cena</h3></div>
-        <p>Pasamos a la mesa en un restaurante que vale la pena descubrir. Menú cerrado pensado para compartir, con una bebida y agua incluidas.</p>
-      </div>
-      <div class="step">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#C2471E"/><circle cx="23" cy="28" r="7" fill="#FFD66B"/><circle cx="41" cy="28" r="7" fill="#fff"/><path d="M12 48c2-8 7-11 11-11s9 3 11 11zM30 48c2-8 7-11 11-11s9 3 11 11z" fill="#fff"/></svg>
-        <div class="when"><span class="time">Después</span><h3>La comunidad</h3></div>
-        <p>Entras en el grupo de The Vibers: avisos de los próximos encuentros antes que nadie y planes con la gente que conociste.</p>
-      </div>
+      <div class="step"><h3>El taller</h3><p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p></div>
+      <div class="step"><h3>La cena</h3><p>Pasamos a la mesa en un restaurante que vale la pena descubrir. Menú cerrado pensado para compartir, con una bebida y agua incluidas.</p></div>
+      <div class="step"><h3>Brindis final</h3><p>Se acaba la cena, pero no la noche: brindamos todos juntos y quien quiera sigue el plan con el grupo.</p></div>
     </div>
   </div>
 </section>
