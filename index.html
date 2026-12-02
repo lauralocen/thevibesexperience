@@ -164,6 +164,14 @@ nav.solid{background:var(--o)}
 .g3{grid-column:1;grid-row:2;object-position:60% 40%}
 .g4{grid-column:2;grid-row:2;object-position:45% 40%}
 @media(max-width:640px){.gal-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px;scrollbar-width:none}.gal-grid::-webkit-scrollbar{display:none}.gal-grid img{flex:0 0 82%;height:340px;scroll-snap-align:center}}
+.mx{display:block;width:100%;object-fit:cover;border-radius:22px}
+.mx-banner{height:clamp(200px,26vw,340px);margin-top:26px;max-width:980px;object-position:40% 60%}
+.secret.secret-photo{background:linear-gradient(rgba(46,26,18,.55),rgba(46,26,18,.8)),url(foto-brindis.jpg) center/cover}
+.secret-photo .big{display:none}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mx-side{height:100%;min-height:360px;object-position:50% 35%}
+.mx-res{height:220px;margin-top:22px;object-position:45% 40%}
+@media(max-width:760px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.mx-side{min-height:0;height:300px}}
 /* incluye */
 .inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .inc h2{color:var(--o)}
@@ -266,6 +274,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   <div class="wrap">
     <h2>Próximos encuentros</h2>
     <p class="intro">Un viernes al mes, de 19:00 a 23:00 y como máximo 16 personas. Elige el que más te apetezca y reserva tu plaza.</p>
+    <img class="mx mx-banner" src="foto-mesa.jpg" alt="Grupo compartiendo una mesa larga con velas" width="1400" height="933">
     <ol class="evs">
       <li class="ev">
         <span class="ev-date"><b>15</b>ene</span>
@@ -392,7 +401,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
         <li><span class="duck" aria-hidden="true"></span><span>Entrada al grupo de The Vibers y prioridad en los próximos encuentros.</span></li>
       </ul>
     </div>
-    <div class="secret">
+    <div class="secret secret-photo">
       <h3>El rincón es sorpresa</h3>
       <p>The Vibes nació para descubrir los rincones de Barcelona que aún no conoces. Por eso el restaurante no lo anunciamos: te llega por mensaje una semana antes del encuentro.</p>
       <span class="big" aria-hidden="true"></span>
@@ -402,6 +411,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 
 <section class="band faq" id="preguntas">
   <div class="wrap">
+    <div class="faq-wrap">
+    <img class="mx mx-side" src="foto-chico.jpg" alt="Un chico sonríe durante la cena" width="733" height="1100">
+    <div>
     <h2>Preguntas frecuentes</h2>
     <div class="qs">
       <details><summary>¿Puedo ir solo o sola?</summary><p>Claro. Mucha gente viene sola precisamente para conocer gente nueva. Te sentamos con el grupo desde el primer momento.</p></details>
@@ -410,6 +422,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
       <details><summary>¿Puedo regalar una plaza?</summary><p>Sí. Escríbenos al reservar y te preparamos una tarjeta regalo con el próximo encuentro.</p></details>
       <details><summary>¿Qué pasa si no puedo ir?</summary><p>Si nos avisas con al menos 7 días de antelación, pasamos tu plaza a otro encuentro. Después, puedes ceder tu plaza a otra persona.</p></details>
       <details><summary>¿Cuánta gente viene?</summary><p>Como máximo 16 personas por encuentro, para que el taller sea cómodo y la cena, de verdad compartida.</p></details>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -420,6 +434,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
       <h2>Reserva tu plaza</h2>
       <p class="lead">Déjanos tus datos y te escribimos para confirmar la plaza y el pago. Si el encuentro ya está lleno, te apuntamos el primero de la lista para el siguiente.</p>
       <p class="note">Sin pagos en la web: te confirmamos todo personalmente.</p>
+      <img class="mx mx-res" src="cena.jpg" alt="Dos amigas cenando" width="1600" height="1067">
       <div class="res-wa">
         <p>¿Tienes dudas o prefieres reservar por WhatsApp?</p>
         <a class="btn btn-wa" href="https://wa.me/34616094587?text=Hola%2C%20quiero%20info%20sobre%20los%20encuentros%20de%20The%20Vibes" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6S22.1 26.4 16 26.4zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.2 3.5 1 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg>Escríbenos por WhatsApp</a>
