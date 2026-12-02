@@ -69,6 +69,8 @@ nav .btn{min-height:42px;padding:8px 20px}
 .t-foot{border-top:3px dashed #d9cbbd;padding:18px 26px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .price{font-family:Shrikhand,Georgia,serif;font-size:40px;line-height:1;color:var(--ink);white-space:nowrap}
 .price small{font-family:"DM Sans",sans-serif;font-size:14px;color:var(--plum);display:block;margin-top:4px}
+.alt{font-size:14px;color:var(--plum);margin-top:8px}
+.alt b{color:var(--o);white-space:nowrap}
 .seats{font-size:14px;color:var(--plum);margin-top:8px}
 .seats b{color:var(--o)}
 .sample{font-size:13px;opacity:.85;margin-top:22px}
@@ -198,7 +200,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           </dl>
         </div>
         <div class="t-foot">
-          <div class="price">65 €<small>taller, materiales y cena</small></div>
+          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
           <a class="btn btn-o" href="#reservar" data-enc="Crea tu perfume + cena">Reservar</a>
         </div>
       </article>
@@ -212,7 +214,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           </dl>
         </div>
         <div class="t-foot">
-          <div class="price">65 €<small>taller, materiales y cena</small></div>
+          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
           <a class="btn btn-o" href="#reservar" data-enc="Mikado aromático + cena">Reservar</a>
         </div>
       </article>
@@ -226,7 +228,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           </dl>
         </div>
         <div class="t-foot">
-          <div class="price">65 €<small>taller, materiales y cena</small></div>
+          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
           <a class="btn btn-o" href="#reservar" data-enc="Aprende a hacer magia + cena + espectáculo">Reservar</a>
         </div>
       </article>
@@ -302,6 +304,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <li><span class="duck" aria-hidden="true"></span><span>El taller completo, con todos los materiales.</span></li>
         <li><span class="duck" aria-hidden="true"></span><span>Lo que creas, listo para llevártelo a casa.</span></li>
         <li><span class="duck" aria-hidden="true"></span><span>Cena con menú cerrado para compartir y bebida.</span></li>
+        <li><span class="duck" aria-hidden="true"></span><span>¿Solo te apetece una parte? Puedes reservar solo el taller o solo la cena por 40 €.</span></li>
         <li><span class="duck" aria-hidden="true"></span><span>Un grupo pequeño, para que dé tiempo a hablar con todos.</span></li>
         <li><span class="duck" aria-hidden="true"></span><span>Entrada al grupo de The Vibers y prioridad en los próximos encuentros.</span></li>
       </ul>
@@ -341,6 +344,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       <div class="f"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" autocomplete="tel"></div>
       <div class="f"><label for="plazas">Plazas</label>
         <select id="plazas" name="plazas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div class="f full"><label for="modo">Qué quieres reservar</label>
+        <select id="modo" name="modalidad"><option>Taller + cena · 65 €</option><option>Solo taller · 40 €</option><option>Solo cena · 40 €</option></select></div>
       <div class="f full"><label for="taller">Encuentro</label>
         <select id="taller" name="encuentro"><option>Crea tu perfume + cena · 29 de enero</option><option>Mikado aromático + cena · 26 de febrero</option><option>Aprende a hacer magia + cena + espectáculo · 26 de marzo</option><option>Avisadme de los próximos encuentros</option></select></div>
       <div class="f full"><label for="notas">Alergias o comentarios</label><textarea id="notas" name="notas"></textarea></div>
