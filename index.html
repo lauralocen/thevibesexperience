@@ -181,6 +181,17 @@ nav.solid{background:var(--o)}
 .how h2,.how .intro{text-align:center;margin-inline:auto}
 .how .intro{max-width:none}
 .how .mx-how{margin-inline:auto}
+.how-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,48px);align-items:stretch;margin-top:28px}
+.how-photo{height:100%;min-height:420px;object-position:50% 35%}
+.vt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:0}
+.vt li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding-bottom:26px}
+.vt li:not(:last-child)::before{content:"";position:absolute;left:30px;top:66px;bottom:2px;width:4px;border-radius:2px;background:var(--o)}
+.vt .tl-ico{margin:0;border-width:0;width:64px;height:64px}
+.vt li:last-child .tl-ico{background:var(--duck);color:var(--o)}
+.vt-time{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,3vw,36px);color:var(--o);line-height:1;margin:2px 0 4px}
+.vt h3{margin:0;font-size:20px;color:var(--plum);font-family:"DM Sans",sans-serif;font-weight:700}
+.vt li p:last-child{margin-top:6px}
+@media(max-width:760px){.how-grid{grid-template-columns:minmax(0,1fr)}.how-photo{min-height:0;height:340px}.vt li{grid-template-columns:52px minmax(0,1fr);gap:14px}.vt .tl-ico{width:52px;height:52px}.vt li:not(:last-child)::before{left:24px;top:54px}}
 /* incluye */
 .inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .inc h2{color:var(--o)}
@@ -319,16 +330,13 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   <div class="wrap">
     <h2>Así es una noche The Vibes</h2>
     <p class="intro">Cada mes elegimos un taller y un restaurante.<br>Tú solo tienes que reservar y aparecer con ganas de pasarlo bien.</p>
-    <img class="mx mx-how" src="foto-brindis.jpg" alt="Una chica sonríe con una copa de vino durante la cena a la luz de las velas" loading="lazy" width="1100" height="733">
-    <div class="tl">
-      <div class="tl-stop"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8.5 8.5H6.5v-4.5z"/><path class="ac" d="M12.5 6.5l5 5"/><path class="ac" d="M4 20h16"/></svg></span><span class="tl-time">19:00</span><span class="tl-name">El taller</span></div>
-      <div class="tl-stop"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="4.8"/><path d="M4 4.5v5.5a1.5 1.5 0 0 0 3 0V4.5M5.5 10v9.5"/><path d="M19.5 4.5c-1.6 1.1-2 3.1-2 6h2v9"/></svg></span><span class="tl-time">20:45</span><span class="tl-name">La cena</span></div>
-      <div class="tl-stop"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5h6c0 3.6-1 6-3 6s-3-2.4-3-6z"/><path d="M7.5 11v7.5M5.5 18.5h4"/><path d="M13.5 5h6c0 3.6-1 6-3 6s-3-2.4-3-6z"/><path d="M16.5 11v7.5M14.5 18.5h4"/><path class="ac" d="M12 1.8v1.7M9.8 2.4l.8 1.2M14.2 2.4l-.8 1.2"/></svg></span><span class="tl-time">23:00</span><span class="tl-name">Brindis final</span></div>
-    </div>
-    <div class="timeline">
-      <div class="step"><h3>El taller</h3><p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p></div>
-      <div class="step"><h3>La cena</h3><p>Pasamos a la mesa en un restaurante que vale la pena descubrir. Menú cerrado pensado para compartir, con una bebida y agua incluidas.</p></div>
-      <div class="step"><h3>Brindis final</h3><p>Se acaba la cena, pero no la noche: brindamos todos juntos y quien quiera sigue el plan con el grupo.</p></div>
+    <div class="how-grid">
+      <img class="mx how-photo" src="foto-chico.jpg" alt="Un chico sonríe durante la cena con amigos a la luz de las velas" loading="lazy" width="733" height="1100">
+      <ol class="vt">
+        <li><div class="vt-ico"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5-8.5 8.5H6.5v-4.5z"/><path class="ac" d="M12.5 6.5l5 5"/><path class="ac" d="M4 20h16"/></svg></span></div><div><p class="vt-time">19:00</p><h3>El taller</h3><p>Hora y media creando con las manos y una copa de vino o agua, guiados por un experto. No hace falta experiencia: todo el material está en la mesa.</p></div></li>
+        <li><div class="vt-ico"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="4.8"/><path d="M4 4.5v5.5a1.5 1.5 0 0 0 3 0V4.5M5.5 10v9.5"/><path d="M19.5 4.5c-1.6 1.1-2 3.1-2 6h2v9"/></svg></span></div><div><p class="vt-time">20:45</p><h3>La cena</h3><p>Pasamos a la mesa en un restaurante que vale la pena descubrir. Menú cerrado pensado para compartir, con una bebida y agua incluidas.</p></div></li>
+        <li><div class="vt-ico"><span class="tl-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5h6c0 3.6-1 6-3 6s-3-2.4-3-6z"/><path d="M7.5 11v7.5M5.5 18.5h4"/><path d="M13.5 5h6c0 3.6-1 6-3 6s-3-2.4-3-6z"/><path d="M16.5 11v7.5M14.5 18.5h4"/><path class="ac" d="M12 1.8v1.7M9.8 2.4l.8 1.2M14.2 2.4l-.8 1.2"/></svg></span></div><div><p class="vt-time">23:00</p><h3>Brindis final</h3><p>Se acaba la cena, pero no la noche: brindamos todos juntos y quien quiera sigue el plan con el grupo.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -422,7 +430,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 <section class="band faq" id="preguntas">
   <div class="wrap">
     <div class="faq-wrap">
-    <img class="mx mx-side" src="foto-chico.jpg" alt="Un chico sonríe durante la cena" width="733" height="1100">
+    <img class="mx mx-side" src="foto-brindis.jpg" alt="Una chica sonríe con una copa de vino a la luz de las velas" width="733" height="1100">
     <div>
     <h2>Preguntas frecuentes</h2>
     <div class="qs">
