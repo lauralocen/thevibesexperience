@@ -84,8 +84,11 @@ nav .btn{min-height:42px;padding:8px 20px}
 @media(max-width:1000px){.tickets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.tickets{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
+nav{position:fixed;left:0;right:0;top:0;background:linear-gradient(rgba(30,12,5,.6),rgba(30,12,5,0));transition:background .25s}
+nav.solid{background:var(--o)}
 .hero{padding:0;position:relative}
-.hero-grid{display:block;position:relative;min-height:calc(100svh - 56px);max-width:none}
+.hero-grid{display:block;position:relative;min-height:100svh;max-width:none}
+.hero .arch img{object-position:50% 30%}
 .hero .arch{position:absolute;inset:0;border:0;border-radius:0;aspect-ratio:auto;height:100%}
 .hero-grid>div:first-child{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:90px max(5vw,16px) 28px;background:linear-gradient(to bottom,rgba(58,26,12,0),rgba(58,26,12,.78) 38%,rgba(58,26,12,.92))}
 .hero h1{font-size:34px}
@@ -477,6 +480,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 
 <script>
 {
+  const nv=document.querySelector('nav');const sc=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
   const tg=document.querySelector('.tgrid'), td=document.getElementById('tdots');
   if(tg&&td){
     const orig=[...tg.children], N=orig.length;
