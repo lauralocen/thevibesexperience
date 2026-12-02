@@ -74,6 +74,16 @@ nav .btn{min-height:42px;padding:8px 20px}
 .alt b{color:var(--o);white-space:nowrap}
 .seats{font-size:14px;color:var(--plum);margin-top:8px}
 .seats b{color:var(--o)}
+.evs{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px;max-width:980px}
+.ev{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 6px 0 #8e3212}
+.ev-date{background:var(--o);color:#fff;border-radius:12px;width:72px;padding:8px 0;text-align:center;line-height:1;text-transform:uppercase;font-size:13px;font-weight:700}
+.ev-date b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:30px;margin-bottom:4px}
+.ev-info h3{font-size:clamp(19px,2vw,24px);color:var(--o)}
+.ev-info p{margin-top:4px;font-size:15px;color:var(--plum)}
+.ev-alt i{font-style:normal}
+.ev .btn{min-height:44px;padding:10px 20px}
+.ev-note{margin-top:22px;font-size:15px}
+@media(max-width:640px){.ev{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:12px}.ev-date{width:56px;font-size:11px}.ev-date b{font-size:24px}.ev-info h3{font-size:17px}.ev-info p{font-size:13px}.ev-alt{display:block}.ev-alt i{display:none}.ev-info p{font-size:12.5px}.ev .btn{min-height:40px;padding:8px 14px;font-size:14px}}
 .sample{font-size:13px;opacity:.85;margin-top:22px}
 .enc{background:var(--o2);color:#fff}
 .enc h2{color:#fff}
@@ -240,79 +250,35 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 <section class="band enc" id="encuentros">
   <div class="wrap">
     <h2>Próximos encuentros</h2>
-    <p class="intro">Un viernes al mes, máximo 16 personas. Elige el que más te apetezca y reserva tu plaza.</p>
-    <div class="tickets">
-      <article class="ticket" aria-labelledby="t0">
-        <div class="t-top">
-          <span class="t-tag"><span class="duck" aria-hidden="true"></span>15 de enero</span>
-          <h3 id="t0">Crea tu perfume + cena</h3>
-          <dl class="t-rows">
-            <dt>Cuándo</dt><dd>Viernes 15 de enero, de 19:00 a 23:00</dd>
-            <dt>Dónde</dt><dd>Un restaurante con encanto de Barcelona. Te lo desvelamos una semana antes</dd>
-          </dl>
-        </div>
-        <div class="t-foot">
-          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
-          <a class="btn btn-o" href="#reservar" data-enc="Crea tu perfume + cena">Reservar</a>
-        </div>
-      </article>
-      <article class="ticket" aria-labelledby="t1">
-        <div class="t-top">
-          <span class="t-tag"><span class="duck" aria-hidden="true"></span>5 de febrero</span>
-          <h3 id="t1">Aprende a hacer magia + cena + espectáculo</h3>
-          <dl class="t-rows">
-            <dt>Cuándo</dt><dd>Viernes 5 de febrero, de 19:00 a 23:00</dd>
-            <dt>Dónde</dt><dd>Un restaurante con encanto de Barcelona. Te lo desvelamos una semana antes</dd>
-          </dl>
-        </div>
-        <div class="t-foot">
-          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
-          <a class="btn btn-o" href="#reservar" data-enc="Aprende a hacer magia + cena + espectáculo">Reservar</a>
-        </div>
-      </article>
-      <article class="ticket" aria-labelledby="t2">
-        <div class="t-top">
-          <span class="t-tag"><span class="duck" aria-hidden="true"></span>5 de marzo</span>
-          <h3 id="t2">Masterclass de cócteles + cena</h3>
-          <dl class="t-rows">
-            <dt>Cuándo</dt><dd>Viernes 5 de marzo, de 19:00 a 23:00</dd>
-            <dt>Dónde</dt><dd>Un restaurante con encanto de Barcelona. Te lo desvelamos una semana antes</dd>
-          </dl>
-        </div>
-        <div class="t-foot">
-          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
-          <a class="btn btn-o" href="#reservar" data-enc="Masterclass de cócteles + cena">Reservar</a>
-        </div>
-      </article>
-      <article class="ticket" aria-labelledby="t3">
-        <div class="t-top">
-          <span class="t-tag"><span class="duck" aria-hidden="true"></span>9 de abril</span>
-          <h3 id="t3">Masterclass de cosmética + cena</h3>
-          <dl class="t-rows">
-            <dt>Cuándo</dt><dd>Viernes 9 de abril, de 19:00 a 23:00</dd>
-            <dt>Dónde</dt><dd>Un restaurante con encanto de Barcelona. Te lo desvelamos una semana antes</dd>
-          </dl>
-        </div>
-        <div class="t-foot">
-          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
-          <a class="btn btn-o" href="#reservar" data-enc="Masterclass de cosmética + cena">Reservar</a>
-        </div>
-      </article>
-      <article class="ticket" aria-labelledby="t4">
-        <div class="t-top">
-          <span class="t-tag"><span class="duck" aria-hidden="true"></span>7 de mayo</span>
-          <h3 id="t4">Mikado aromático + cena</h3>
-          <dl class="t-rows">
-            <dt>Cuándo</dt><dd>Viernes 7 de mayo, de 19:00 a 23:00</dd>
-            <dt>Dónde</dt><dd>Un restaurante con encanto de Barcelona. Te lo desvelamos una semana antes</dd>
-          </dl>
-        </div>
-        <div class="t-foot">
-          <div><div class="price">65 €<small>taller, materiales y cena</small></div><div class="alt">Solo taller o solo cena: <b>40 €</b></div></div>
-          <a class="btn btn-o" href="#reservar" data-enc="Mikado aromático + cena">Reservar</a>
-        </div>
-      </article>
-    </div>
+    <p class="intro">Un viernes al mes, de 19:00 a 23:00 y como máximo 16 personas. Elige el que más te apetezca y reserva tu plaza.</p>
+    <ol class="evs">
+      <li class="ev">
+        <span class="ev-date"><b>15</b>ene</span>
+        <div class="ev-info"><h3>Crea tu perfume + cena</h3><p>Viernes 15 de enero · 65 €<span class="ev-alt"><i> · </i>solo taller o solo cena 40 €</span></p></div>
+        <a class="btn btn-o" href="#reservar" data-enc="Crea tu perfume + cena">Reservar</a>
+      </li>
+      <li class="ev">
+        <span class="ev-date"><b>5</b>feb</span>
+        <div class="ev-info"><h3>Aprende a hacer magia + cena + espectáculo</h3><p>Viernes 5 de febrero · 65 €<span class="ev-alt"><i> · </i>solo taller o solo cena 40 €</span></p></div>
+        <a class="btn btn-o" href="#reservar" data-enc="Aprende a hacer magia + cena + espectáculo">Reservar</a>
+      </li>
+      <li class="ev">
+        <span class="ev-date"><b>5</b>mar</span>
+        <div class="ev-info"><h3>Masterclass de cócteles + cena</h3><p>Viernes 5 de marzo · 65 €<span class="ev-alt"><i> · </i>solo taller o solo cena 40 €</span></p></div>
+        <a class="btn btn-o" href="#reservar" data-enc="Masterclass de cócteles + cena">Reservar</a>
+      </li>
+      <li class="ev">
+        <span class="ev-date"><b>9</b>abr</span>
+        <div class="ev-info"><h3>Masterclass de cosmética + cena</h3><p>Viernes 9 de abril · 65 €<span class="ev-alt"><i> · </i>solo taller o solo cena 40 €</span></p></div>
+        <a class="btn btn-o" href="#reservar" data-enc="Masterclass de cosmética + cena">Reservar</a>
+      </li>
+      <li class="ev">
+        <span class="ev-date"><b>7</b>may</span>
+        <div class="ev-info"><h3>Mikado aromático + cena</h3><p>Viernes 7 de mayo · 65 €<span class="ev-alt"><i> · </i>solo taller o solo cena 40 €</span></p></div>
+        <a class="btn btn-o" href="#reservar" data-enc="Mikado aromático + cena">Reservar</a>
+      </li>
+    </ol>
+    <p class="ev-note">El restaurante es sorpresa: te lo desvelamos una semana antes.</p>
   </div>
 </section>
 
