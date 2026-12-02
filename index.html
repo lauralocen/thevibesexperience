@@ -122,12 +122,19 @@ nav.solid{background:var(--o)}
 .tcard .lleva{margin-top:auto;font-size:14px;color:var(--plum);font-weight:700}
 @media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.tgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tgrid::-webkit-scrollbar{display:none}.tcard{flex:0 0 80%;scroll-snap-align:center}.tdots{display:flex}}
+.tview{position:relative}
 .tcard.clone{display:none}
-@media(max-width:640px){.tcard.clone{display:flex}}
 .tdots{display:none;justify-content:center;gap:6px;margin-top:4px}
 .tdots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:#e9b9a0;cursor:pointer;transition:width .2s}
 .tdots button.on{width:22px;background:var(--o)}
+@media(max-width:640px){
+.tview{overflow:hidden;margin-inline:calc(-1*max(5vw,16px))}
+.tgrid{display:flex;gap:14px;padding:4px max(5vw,16px) 16px;position:relative;touch-action:pan-y;will-change:transform}
+.tgrid.anim{transition:transform .35s ease}
+.tcard{flex:0 0 80%}
+.tcard.clone{display:flex}
+.tdots{display:flex}
+}
 /* incluye */
 .inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .inc h2{color:var(--o)}
@@ -333,7 +340,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   <div class="wrap">
     <h2>Un taller distinto cada mes</h2>
     <p class="intro">Cambiamos de taller para que siempre haya algo nuevo que probar. Estos son los que vamos haciendo.</p>
-    <div class="tgrid">
+    <div class="tview"><div class="tgrid">
       <div class="tcard">
         <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="12" width="14" height="16" rx="4" fill="#FFD66B"/><rect x="13" y="5" width="6" height="7" rx="1.5" fill="#fff"/></svg></div>
         <h3>Crea tu perfume</h3>
@@ -388,6 +395,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
         <p>Una cosmetóloga te cuenta cómo funciona la piel, qué ingredientes le sientan bien y cómo leer la etiqueta de lo que te pones cada día. Luego pasáis a la práctica y preparas tu propio cosmético.</p>
         <span class="lleva">Te llevas: un pequeño cosmético hecho por ti</span>
       </div>
+    </div>
     </div>
     <div class="tdots" id="tdots" aria-label="Talleres"></div>
   </div>
@@ -481,22 +489,26 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 <script>
 {
   const nv=document.querySelector('nav');const sc=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
-  const tg=document.querySelector('.tgrid'), td=document.getElementById('tdots');
-  if(tg&&td){
+  const tg=document.querySelector('.tgrid'), tv=document.querySelector('.tview'), td=document.getElementById('tdots');
+  if(tg&&tv&&td){
     const orig=[...tg.children], N=orig.length;
-    const mk=()=>orig.map(c=>{const k=c.cloneNode(true);k.classList.add('clone');k.setAttribute('aria-hidden','true');return k});
-    mk().reverse().forEach(k=>tg.prepend(k)); mk().forEach(k=>tg.append(k));
+    const cl=c=>{const k=c.cloneNode(true);k.classList.add('clone');k.setAttribute('aria-hidden','true');return k};
+    tg.prepend(cl(orig[N-1])); tg.append(cl(orig[0]));
+    const all=[...tg.children];
     td.innerHTML=orig.map((c,i)=>'<button type="button" aria-label="Taller '+(i+1)+'"></button>').join('');
     const dots=[...td.children];
-    const step=()=>orig[0].offsetWidth+14;
-    const mob=()=>getComputedStyle(tg).display==='flex';
-    const go=x=>{tg.style.scrollSnapType='none';tg.scrollLeft=x;requestAnimationFrame(()=>{tg.style.scrollSnapType=''})};
-    const upd=()=>{const k=((Math.round(tg.scrollLeft/step())%N)+N)%N;dots.forEach((d,n)=>d.classList.toggle('on',n===k))};
-    let t;
-    tg.addEventListener('scroll',()=>{upd();clearTimeout(t);t=setTimeout(()=>{if(!mob())return;const W=step()*N,x=tg.scrollLeft;if(x<W-step()/2)go(x+W);else if(x>=2*W-step()/2)go(x-W)},140)},{passive:true});
-    dots.forEach((d,n)=>d.addEventListener('click',()=>tg.scrollTo({left:step()*(N+n),behavior:'smooth'})));
-    const init=()=>{if(mob())go(step()*N);upd()};
-    init(); addEventListener('resize',init);
+    let idx=1, x0=null, dx=0;
+    const mob=()=>matchMedia('(max-width:640px)').matches;
+    const pos=i=>-(all[i].offsetLeft)+(tv.clientWidth-all[i].offsetWidth)/2;
+    const paint=(anim,extra=0)=>{if(!mob()){tg.style.transform='';return}tg.classList.toggle('anim',anim);tg.style.transform='translateX('+(pos(idx)+extra)+'px)';const k=(idx-1+N)%N;dots.forEach((d,n)=>d.classList.toggle('on',n===k))};
+    const goTo=i=>{idx=i;paint(true)};
+    tg.addEventListener('transitionend',()=>{if(idx===N+1){idx=1;paint(false)}else if(idx===0){idx=N;paint(false)}});
+    tg.addEventListener('touchstart',e=>{if(!mob())return;x0=e.touches[0].clientX;dx=0;tg.classList.remove('anim')},{passive:true});
+    tg.addEventListener('touchmove',e=>{if(x0===null)return;dx=e.touches[0].clientX-x0;paint(false,dx)},{passive:true});
+    tg.addEventListener('touchend',()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>40)goTo(Math.max(0,Math.min(N+1,idx+(dx<0?1:-1))));else paint(true)});
+    dots.forEach((d,n)=>d.addEventListener('click',()=>goTo(n+1)));
+    let lw=innerWidth; addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;paint(false)}});
+    paint(false);
   }
 
   document.querySelectorAll('[data-enc]').forEach(a=>a.addEventListener('click',()=>{const sel=document.getElementById('taller');for(const o of sel.options){if(o.text.startsWith(a.dataset.enc)){sel.value=o.value}}}));
