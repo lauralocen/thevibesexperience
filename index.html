@@ -509,7 +509,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     <form id="form" novalidate>
       <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
       <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" autocomplete="tel"></div>
+      <div class="f"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" autocomplete="tel" required></div>
       <div class="f"><label for="plazas">Plazas</label>
         <select id="plazas" name="plazas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
       <div class="f full"><label for="taller">Encuentro</label>
@@ -578,8 +578,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   f.addEventListener('submit', e => {
     e.preventDefault();
     const n = f.nombre.value.trim(), m = f.email.value.trim();
-    if (!n || !/^\S+@\S+\.\S+$/.test(m) || !document.getElementById('acepto').checked) {
-      ok.textContent = 'Revisa tu nombre, tu email y la casilla de privacidad.';
+    const t = f.telefono.value.trim();
+    if (!n || !/^\S+@\S+\.\S+$/.test(m) || t.replace(/\D/g,'').length < 9 || !document.getElementById('acepto').checked) {
+      ok.textContent = 'Revisa tu nombre, tu email, tu teléfono y la casilla de privacidad.';
       ok.classList.add('on');
       return;
     }
