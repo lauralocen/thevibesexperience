@@ -583,8 +583,25 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
       ok.classList.add('on');
       return;
     }
-    ok.textContent = 'Gracias, ' + n + '. Vista previa: este formulario todavía no envía datos; se conectará al publicar la web.';
-    ok.classList.add('on');
+    const btn = f.querySelector('button[type=submit],button:not([type])');
+    if (btn) btn.disabled = true;
+    ok.textContent = 'Enviando…'; ok.classList.add('on');
+    const d = {
+      _subject: 'Nueva reserva The Vibes: ' + n,
+      _template: 'table', _captcha: 'false',
+      Nombre: n, Email: m, 'Teléfono': f.telefono.value.trim(),
+      Plazas: f.plazas.value, Encuentro: f.encuentro.value, Modalidad: f.modalidad.value,
+      'Alergias o comentarios': f.notas.value.trim(), _replyto: m
+    };
+    fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com', {
+      method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(d)
+    }).then(r => r.json()).then(j => {
+      if (String(j.success) !== 'true') throw 0;
+      ok.textContent = '¡Gracias, ' + n + '! Hemos recibido tu reserva. Te escribimos en breve para confirmar la plaza y el pago.';
+      f.reset();
+    }).catch(() => {
+      ok.innerHTML = 'Vaya, no se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587" style="text-decoration:underline">WhatsApp</a> y te reservamos la plaza.';
+    }).finally(() => { if (btn) btn.disabled = false; });
   });
 }
 </script>
