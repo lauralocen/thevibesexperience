@@ -151,7 +151,7 @@ nav.solid{background:var(--o)}
 .tdots button.on{width:22px;background:var(--o)}
 @media(max-width:640px){
 .tview{overflow:hidden;margin-inline:calc(-1*max(5vw,16px))}
-.tgrid{display:flex;gap:14px;padding:4px max(5vw,16px) 16px;position:relative;touch-action:pan-y;will-change:transform}
+.tgrid{display:flex;gap:14px;padding:4px max(5vw,16px) 16px;position:relative;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;will-change:transform}
 .tgrid.anim{transition:transform .35s ease}
 .tcard{flex:0 0 80%}
 .tcard.clone{display:flex}
@@ -562,9 +562,11 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     const paint=(anim,extra=0)=>{if(!mob()){tg.style.transform='';return}tg.classList.toggle('anim',anim);tg.style.transform='translateX('+(pos(idx)+extra)+'px)';const k=(idx-1+N)%N;dots.forEach((d,n)=>d.classList.toggle('on',n===k))};
     const goTo=i=>{idx=i;paint(true)};
     tg.addEventListener('transitionend',()=>{if(idx===N+1){idx=1;paint(false)}else if(idx===0){idx=N;paint(false)}});
-    tg.addEventListener('touchstart',e=>{if(!mob())return;x0=e.touches[0].clientX;dx=0;tg.classList.remove('anim')},{passive:true});
-    tg.addEventListener('touchmove',e=>{if(x0===null)return;dx=e.touches[0].clientX-x0;paint(false,dx)},{passive:true});
-    tg.addEventListener('touchend',()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>40)goTo(Math.max(0,Math.min(N+1,idx+(dx<0?1:-1))));else paint(true)});
+    let y0=0, ax=null, t0=0;
+    const end=()=>{if(x0===null)return;const h=ax==='x';x0=null;ax=null;if(!h){paint(true);return}const v=Math.abs(dx)/Math.max(1,Date.now()-t0);if(Math.abs(dx)>tv.clientWidth*.12||(v>.3&&Math.abs(dx)>12))goTo(Math.max(0,Math.min(N+1,idx+(dx<0?1:-1))));else paint(true)};
+    tg.addEventListener('touchstart',e=>{if(!mob())return;if(idx===N+1){idx=1;paint(false)}else if(idx===0){idx=N;paint(false)}x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;ax=null;t0=Date.now();tg.classList.remove('anim')},{passive:true});
+    tg.addEventListener('touchmove',e=>{if(x0===null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(!ax){if(Math.abs(mx)<6&&Math.abs(my)<6)return;ax=Math.abs(mx)>Math.abs(my)?'x':'y'}if(ax==='y'){x0=null;ax=null;paint(true);return}e.preventDefault();dx=mx;paint(false,dx)},{passive:false});
+    tg.addEventListener('touchend',end);tg.addEventListener('touchcancel',end);
     dots.forEach((d,n)=>d.addEventListener('click',()=>goTo(n+1)));
     let lw=innerWidth; addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;paint(false)}});
     paint(false);
