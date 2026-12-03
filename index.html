@@ -508,7 +508,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     </div>
     <form id="form" novalidate>
       <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
-      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="email">Email <span style="font-weight:400;opacity:.7">(opcional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
       <div class="f"><label for="tel">Teléfono</label><input id="tel" name="telefono" type="tel" autocomplete="tel" required></div>
       <div class="f"><label for="plazas">Plazas</label>
         <select id="plazas" name="plazas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
@@ -579,8 +579,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
     e.preventDefault();
     const n = f.nombre.value.trim(), m = f.email.value.trim();
     const t = f.telefono.value.trim();
-    if (!n || !/^\S+@\S+\.\S+$/.test(m) || t.replace(/\D/g,'').length < 9 || !document.getElementById('acepto').checked) {
-      ok.textContent = 'Revisa tu nombre, tu email, tu teléfono y la casilla de privacidad.';
+    if (!n || (m && !/^\S+@\S+\.\S+$/.test(m)) || t.replace(/\D/g,'').length < 9 || !document.getElementById('acepto').checked) {
+      ok.textContent = 'Revisa tu nombre, tu teléfono y la casilla de privacidad (y el email, si lo pones).';
       ok.classList.add('on');
       return;
     }
@@ -592,8 +592,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
       _template: 'table', _captcha: 'false',
       Nombre: n, Email: m, 'Teléfono': f.telefono.value.trim(),
       Plazas: f.plazas.value, Encuentro: f.encuentro.value, Modalidad: f.modalidad.value,
-      'Alergias o comentarios': f.notas.value.trim(), _replyto: m
+      'Alergias o comentarios': f.notas.value.trim()
     };
+    if (m) d._replyto = m; else d.Email = '(no indicado)';
     fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com', {
       method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(d)
     }).then(r => r.json()).then(j => {
