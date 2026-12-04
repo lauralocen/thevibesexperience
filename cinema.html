@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Vibes Cinema · Cena temática + película en Barcelona</title>
+<title>The Vibes Cinema · Película + cena temática en Barcelona</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: warm, social, a night out in Barcelona
    IDEA a retro event ticket: the next encuentro is an entrada you tear off
@@ -32,7 +32,7 @@ p{margin:0}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--duck);outline-offset:3px}
 .btn-duck{background:var(--duck);color:var(--ink)}
-.btn-o{background:var(--o);color:#fff}
+.cbo{background:var(--o);color:#fff}
 .duck{display:inline-block;width:34px;height:29px;background:var(--duck);-webkit-mask:url(duck.png) center/contain no-repeat;mask:url(duck.png) center/contain no-repeat;flex:none}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:var(--o);color:#fff;padding:10px max(5vw,16px)}
@@ -292,8 +292,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 .hthumbs figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
 .hthumbs figcaption{position:absolute;z-index:1;left:10px;bottom:7px;font-size:12px;font-weight:700;color:#fff}
 }
-</style>
-<style>
+
 .cn{background:#1A0B06;color:#F6EDE3}
 .cn-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px max(5vw,20px)}
 .cn-nav img{height:40px;filter:brightness(0) invert(94%) sepia(10%) saturate(300%) hue-rotate(330deg)}
@@ -362,6 +361,168 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 .cn-ph img{width:100%;height:340px;object-fit:cover;border-radius:192px 192px 10px 10px;display:block}
 .cn-ph figcaption{text-align:center;padding:22px 16px 18px}.cn-ph strong{display:block;font-size:20px;margin-bottom:8px;color:#E8C58A;font-family:"DM Serif Display",serif;font-weight:400;font-size:26px}.cn-ph span{opacity:.82;line-height:1.55}
 @media(max-width:820px){.cn-ph{grid-template-columns:1fr}.cn-ph img{height:280px}}
+.cn-dis{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden}
+.cn-dis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cn-dis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,6,.92) 0%,rgba(26,11,6,.7) 38%,rgba(26,11,6,.1) 70%)}
+.cn-dis .in{position:relative;z-index:2;max-width:1100px;width:100%;margin:0 auto;padding:60px max(5vw,20px)}
+.cn-dis h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(38px,4.6vw,60px);margin:10px 0 16px;line-height:1}.cn-dis h2 i{color:#E8C58A}
+.cn-dis p{max-width:420px;line-height:1.6;opacity:.9;margin:0}
+.cn-cartel{max-width:1100px;margin:0 auto;padding:70px max(5vw,20px) 0}
+.cn-cartel img{width:100%;height:clamp(240px,30vw,380px);object-fit:cover;object-position:50% 12%;border-radius:12px;border:2px solid #E8C58A;display:block}
+@media(max-width:820px){.cn-dis{min-height:620px;align-items:flex-end}.cn-dis>img{object-position:60% 30%}.cn-dis::after{background:linear-gradient(180deg,rgba(26,11,6,0) 25%,rgba(26,11,6,.95) 70%)}}
+.cfl{max-width:900px;margin:0 auto}
+.cf{display:flex;align-items:center;gap:26px;border:1.5px solid rgba(232,197,138,.4);border-radius:18px;padding:18px 26px;margin-bottom:14px;background:rgba(255,255,255,.02)}
+.cf .d{font-family:"DM Serif Display",serif;color:#E8C58A;font-size:44px;width:80px;text-align:center;line-height:.9}
+.cf .d small{display:block;font:700 12px "DM Sans";letter-spacing:.2em;text-transform:uppercase;color:#F6EDE3;margin-top:6px}
+.cf .n{flex:1}.cf .n b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:28px}.cf .n span{opacity:.78}
+.cf .cn-btn{padding:12px 24px;font-size:15px}
+.cf-note{text-align:center;color:#E8C58A;font-weight:700;font-size:15px;margin-top:26px}
+@media(max-width:820px){.cf{flex-wrap:wrap;gap:14px}.cf .n{flex-basis:60%}.cf .cn-btn{margin-left:auto}}
+.cn-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cn-ph figure{margin:0;border:1.5px solid rgba(232,197,138,.5);border-radius:200px 200px 16px 16px;padding:8px;background:rgba(255,255,255,.02)}
+.cn-ph img{width:100%;height:340px;object-fit:cover;border-radius:192px 192px 10px 10px;display:block}
+.cn-ph figcaption{text-align:center;padding:22px 16px 18px}.cn-ph strong{display:block;font-size:20px;margin-bottom:8px;color:#E8C58A;font-family:"DM Serif Display",serif;font-weight:400;font-size:26px}.cn-ph span{opacity:.82;line-height:1.55}
+@media(max-width:820px){.cn-ph{grid-template-columns:1fr}.cn-ph img{height:280px}}
+.cn-dis{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden}
+.cn-dis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cn-dis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,11,6,.92) 0%,rgba(26,11,6,.7) 38%,rgba(26,11,6,.1) 70%)}
+.cn-dis .in{position:relative;z-index:2;max-width:1100px;width:100%;margin:0 auto;padding:60px max(5vw,20px)}
+.cn-dis h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(38px,4.6vw,60px);margin:10px 0 16px;line-height:1}.cn-dis h2 i{color:#E8C58A}
+.cn-dis p{max-width:420px;line-height:1.6;opacity:.9;margin:0}
+.cn-cartel{max-width:1100px;margin:0 auto;padding:70px max(5vw,20px) 0}
+.cn-cartel img{width:100%;height:clamp(240px,30vw,380px);object-fit:cover;object-position:50% 12%;border-radius:12px;border:2px solid #E8C58A;display:block}
+@media(max-width:820px){.cn-dis{min-height:620px;align-items:flex-end}.cn-dis>img{object-position:60% 30%}.cn-dis::after{background:linear-gradient(180deg,rgba(26,11,6,0) 25%,rgba(26,11,6,.95) 70%)}}
+
+.bell{padding:100px 0 0}
+.bell-h{max-width:820px;margin:0 auto 46px;text-align:center;padding:0 22px}
+.bell-h h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(38px,5vw,62px);line-height:1.05;margin:14px 0 18px}.bell-h h2 i{color:#E8C58A}
+.bell-h p{opacity:.82;line-height:1.6;font-size:18px;margin:0}
+.bell .fr{margin:0;aspect-ratio:auto;overflow:visible;background:#1E0E09;border-radius:4px}
+.bell .fr img{aspect-ratio:4/3;height:auto;border-radius:4px 4px 0 0}
+.bell .fr figcaption{position:static;background:none;padding:16px 16px 18px;font-size:15px;line-height:1.5;opacity:.9}
+.bell .fr figcaption b{font-family:"DM Serif Display",serif;font-size:22px;letter-spacing:0;margin-bottom:6px;color:#E8C58A}
+.tick{border-top:1px solid rgba(232,197,138,.35);border-bottom:1px solid rgba(232,197,138,.35);overflow:hidden;white-space:nowrap;padding:14px 0;background:#1A0B06}
+.tick div{display:inline-block;animation:tk 45s linear infinite;font:700 14px "DM Sans",sans-serif;letter-spacing:.3em;color:#E8C58A}
+.tick span{margin:0 22px}@keyframes tk{to{transform:translateX(-50%)}}
+.cart{max-width:1240px;margin:0 auto;padding:90px 22px 60px}
+.cart-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #E8C58A;padding-bottom:16px;margin-bottom:10px}
+.cart-h h2{margin:0;font-size:clamp(60px,8vw,110px);line-height:.95;color:#F3E7D7}
+.cart-h p{margin:0;text-align:right;opacity:.75;line-height:1.5}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;border-bottom:1px solid rgba(232,197,138,.3);padding:34px 0}
+.pr:nth-child(odd){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.pr:nth-child(odd) .pr-img{order:2}
+.pr-img{aspect-ratio:4/3;overflow:hidden;border-radius:4px}.pr-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(1.05)}
+.pr-txt{padding:10px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.pr-date{font-size:clamp(44px,4.6vw,64px);color:#E8C58A;line-height:.85;display:flex;align-items:baseline;gap:16px}
+.pr-date span{font:700 12px "DM Sans";letter-spacing:.25em;text-transform:uppercase;color:#F3E7D7;opacity:.6}
+.pr h3{font-size:clamp(40px,4.4vw,62px);line-height:1;margin:14px 0 10px;color:#F3E7D7}
+.pr-k{font:700 12px "DM Sans";letter-spacing:.3em;text-transform:uppercase;color:#E8C58A;margin-bottom:12px}
+.pr p{opacity:.8;line-height:1.6;margin:0 0 22px;max-width:440px}
+.pr-btn{align-self:flex-start;background:#E8C58A;color:#1A0B06;border-radius:999px;padding:13px 26px;font:700 14px "DM Sans";text-decoration:none}
+.hook{text-align:center;padding:70px 22px 0}.hook p{margin:0;font-size:clamp(40px,5.4vw,72px);line-height:1.05;color:#F3E7D7}.hook span{color:#E8C58A}
+@media(max-width:820px){.pr,.pr:nth-child(odd){grid-template-columns:1fr}.pr:nth-child(odd) .pr-img{order:0}.pr-txt{padding:22px 0 0}.cart-h{flex-direction:column;align-items:flex-start;gap:10px}.cart-h p{text-align:left}}
+</style>
+<style>
+body.cn{background:#120806;color:#F3E7D7;margin:0}
+.bb{font-family:"DM Serif Display",serif;font-weight:400;letter-spacing:0}
+.gold{color:#E8C58A}
+.cnav{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px)}
+.cnav img{height:38px;filter:brightness(0) invert(92%) sepia(12%) saturate(400%) hue-rotate(330deg)}
+.cnav a.back{color:#E8C58A;text-decoration:none;font:700 13px "DM Sans";letter-spacing:.18em;text-transform:uppercase}
+/* HERO marquesina */
+.mq{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.mq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.mq::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,8,6,.55),rgba(18,8,6,.15) 35%,rgba(18,8,6,.85) 75%,#120806)}
+.mq .in{position:relative;z-index:2;text-align:center;padding:0 20px 70px}
+.pres{font:700 12px "DM Sans";letter-spacing:.45em;text-transform:uppercase;color:#E8C58A}
+.mq h1{margin:10px 0 0;line-height:.82;font-size:clamp(90px,17vw,240px);color:#F6EDE3;text-shadow:0 0 40px rgba(232,197,138,.35)}
+.bulbs{display:flex;justify-content:center;gap:14px;margin:18px auto 22px}
+.bulbs i{width:9px;height:9px;border-radius:50%;background:#FFE3A6;box-shadow:0 0 12px 3px rgba(255,214,140,.7)}
+.tag3{font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(22px,2.6vw,34px);margin:0}
+.tag3 span{color:#E8C58A}
+.cta{display:inline-flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.btn-g{background:#E8C58A;color:#1A0B06;border-radius:999px;padding:15px 30px;font:700 15px "DM Sans";text-decoration:none;border:0;cursor:pointer}
+.cbo{border:1.5px solid #E8C58A;color:#E8C58A;border-radius:999px;padding:14px 28px;font:700 15px "DM Sans";text-decoration:none}
+/* ticker */
+.tick{border-top:1px solid rgba(232,197,138,.35);border-bottom:1px solid rgba(232,197,138,.35);overflow:hidden;white-space:nowrap;padding:14px 0;background:#1A0B06}
+.tick div{display:inline-block;animation:tk 40s linear infinite;font-size:22px;color:#E8C58A}
+.tick span{margin:0 26px}.tick em{font-style:normal;color:#F3E7D7;opacity:.5}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* intro */
+.intro{max-width:980px;margin:0 auto;padding:110px 22px 40px;text-align:center}
+.intro p{font-family:"DM Serif Display",serif;font-size:clamp(28px,3.6vw,46px);line-height:1.2;margin:0}
+.intro p i{color:#E8C58A}
+/* cartelera */
+.sec{max-width:1240px;margin:0 auto;padding:80px 22px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px;border-bottom:1px solid rgba(232,197,138,.3);padding-bottom:18px}
+.sh h2{margin:0;font-size:clamp(56px,8vw,104px);line-height:.85}
+.sh p{margin:0;max-width:320px;opacity:.75;line-height:1.5;text-align:right}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#E8C58A transparent}
+.pst{scroll-snap-align:start;position:relative;background:#1E0E09;border:1px solid rgba(232,197,138,.35);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pimg{aspect-ratio:3/3.4;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.pst:hover .pimg img{transform:scale(1.05)}
+.pdate{position:absolute;top:14px;left:14px;background:#E8C58A;color:#1A0B06;border-radius:4px;padding:8px 10px 6px;text-align:center;line-height:.85}
+.pdate b{display:block;font-family:"DM Serif Display",serif;font-size:38px;font-weight:400}.pdate span{font:700 11px "DM Sans";letter-spacing:.15em}
+.pbody{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.ptag{font:700 11px "DM Sans";letter-spacing:.25em;text-transform:uppercase;color:#E8C58A}
+.pbody h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:38px;letter-spacing:.03em;line-height:.95;margin:8px 0 10px}
+.pbody p{font-size:15px;line-height:1.5;opacity:.78;margin:0 0 18px;flex:1}
+.pbody a{color:#E8C58A;font-weight:700;text-decoration:none;font-size:14px}
+/* filmstrip */
+.strip{background:#0B0504;padding:26px 0;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 14px,#2A1610 14px 30px)}
+.strip::before{top:6px}.strip::after{bottom:6px}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 10px}
+.fr{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.fr figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px}
+.fr figcaption b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;letter-spacing:.05em;color:#E8C58A}
+/* créditos */
+.cred{text-align:center;max-width:720px;margin:0 auto;padding:100px 22px}
+.cred .pres{display:block;margin-bottom:34px}
+.cr{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:baseline;padding:11px 0}
+.cr span:first-child{text-align:right;font:700 12px "DM Sans";letter-spacing:.28em;text-transform:uppercase;opacity:.6}
+.cr span:nth-child(2){width:40px;border-bottom:1px dotted rgba(232,197,138,.5)}
+.cr b{text-align:left;font-family:"DM Serif Display";font-weight:400;font-size:26px}
+/* disfraz */
+.dis{position:relative;min-height:600px;display:flex;align-items:center;overflow:hidden}
+.dis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.dis::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,8,6,.95),rgba(18,8,6,.6) 40%,rgba(18,8,6,0) 72%)}
+.dis .in{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:60px 22px}
+.dis h2{font-size:clamp(60px,8vw,110px);line-height:.85;margin:10px 0 16px}
+.dis p{max-width:400px;line-height:1.6;opacity:.88;margin:0}
+/* entrada */
+.tk-sec{padding:100px 22px;background:radial-gradient(circle at 50% 0%,#3A160C,#120806 70%)}
+.ticket{padding:0;max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 240px;background:#F3E7D7;color:#1A0B06;border-radius:14px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:226px;width:28px;height:28px;border-radius:50%;background:#1d0b07}
+.ticket::before{top:-14px}.ticket::after{bottom:-14px}
+.tmain{padding:38px 40px}
+.tmain h2{margin:0 0 4px;font-size:58px;line-height:.9}
+.tmain .sub{font-size:14px;opacity:.65;margin-bottom:24px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tf label{display:block;font:700 11px "DM Sans";letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;color:#7F2E1A}
+.tf input,.tf select{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid #1A0B06;background:transparent;padding:10px 2px;font:16px "DM Sans";color:#1A0B06;border-radius:0}
+.tf .full{grid-column:1/3}
+.tf .chk{display:flex;gap:10px;font-size:13px;align-items:flex-start}.tf .chk input{width:auto}
+.tstub{border-left:2px dashed rgba(26,11,6,.35);padding:38px 24px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.tstub .adm{font-size:34px;line-height:.9}
+.tstub .seat{font:700 12px "DM Sans";letter-spacing:.2em;opacity:.6}
+.tstub .btn-g{background:#1A0B06;color:#E8C58A;width:100%}
+#cok{grid-column:1/3;margin:0;font-weight:700;color:#7F2E1A}
+.faq2{max-width:760px;margin:0 auto;padding:90px 22px}
+.faq2 details{background:transparent;border-radius:0;padding-left:0;padding-right:0;border-bottom:1px solid rgba(232,197,138,.25);padding:18px 0}
+.faq2 summary{color:#F3E7D7;cursor:pointer;list-style:none;font-weight:700;font-size:17px;display:flex;justify-content:space-between}
+.faq2 summary::after{content:"+";color:#E8C58A}.faq2 details[open] summary::after{content:"–"}
+.faq2 p{opacity:.78;line-height:1.6;margin:10px 0 0}
+@media(max-width:820px){
+.sh{flex-direction:column;align-items:flex-start}.sh p{text-align:left}
+.rail{grid-auto-columns:78%}
+.frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dis{min-height:640px;align-items:flex-end}.dis::after{background:linear-gradient(180deg,rgba(18,8,6,0) 25%,rgba(18,8,6,.96) 72%)}
+.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}
+.tstub{border-left:0;border-top:2px dashed rgba(26,11,6,.35);flex-direction:row;align-items:center;gap:14px;padding:22px}
+.tstub .btn-g{width:auto}.tmain{padding:28px 24px}.tf{grid-template-columns:1fr}.tf .full,#cok{grid-column:auto}
+.cr b{font-size:21px}
+}
 </style>
 </head><body class="cn">
 <header class="cn-hero">
@@ -371,62 +532,71 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   <div class="in">
     <div class="cn-k">una vez al mes · Barcelona</div>
     <h1>The Vibes <i>Cinema</i></h1>
-    <p>Una película y una cena inspirada en ella. Mientras la ves, los platos van saliendo en las escenas clave. Para venir en pareja o con amigos.</p>
-    <a class="cn-btn" href="#reservar">Reserva tu mesa</a><a class="cn-btn line" href="#noche">Cómo es la noche</a>
+    <p>Una película y una cena inspirada en ella: cada plato llega a la mesa en la escena que lo inspira. Para venir en pareja o con amigos.</p>
+    <a class="cn-btn" href="#peliculas">Ver cartelera</a><a class="cn-btn line" href="#reservar">Reservar mesa</a>
   </div>
 </header>
-
-<section class="cn-sec" id="noche">
-  <div class="cn-h2"><div class="cn-k">así es</div><h2>una noche de <i>cine</i></h2><div class="cn-line"></div></div>
-  <div class="cn-ph">
-    <figure><img src="foto-velas.jpg" alt="Amigas brindando a la luz de las velas" loading="lazy"><figcaption><strong>Cóctel temático</strong><span>Te espera en tu mesa, junto a la carta impresa de la película.</span></figcaption></figure>
-    <figure><img src="cena-mesa.jpg" alt="Amigas cenando a la luz de las velas" loading="lazy" style="object-position:40% 40%"><figcaption><strong>Cada plato, una escena</strong><span>Los 5 tiempos llegan a la mesa justo en la escena que los inspira.</span></figcaption></figure>
-    <figure><img src="brindis2.jpg" alt="Brindis con copas" loading="lazy" style="object-position:58% 40%"><figcaption><strong>Sobremesa</strong><span>Al acabar, segundo cóctel para comentar la peli con el resto de mesas.</span></figcaption></figure>
-  </div>
+<div class="tick bb"><div><span>UNA PELÍCULA</span><span>✦</span><span>UNA CENA</span><span>✦</span><span>TRES TIEMPOS</span><span>✦</span><span>DOS BEBIDAS</span><span>✦</span><span>UNA NOCHE</span><span>✦</span><span>UNA PELÍCULA</span><span>✦</span><span>UNA CENA</span><span>✦</span><span>TRES TIEMPOS</span><span>✦</span><span>DOS BEBIDAS</span><span>✦</span><span>UNA NOCHE</span><span>✦</span><span>UNA PELÍCULA</span><span>✦</span><span>UNA CENA</span><span>✦</span><span>TRES TIEMPOS</span><span>✦</span><span>DOS BEBIDAS</span><span>✦</span><span>UNA NOCHE</span><span>✦</span><span>UNA PELÍCULA</span><span>✦</span><span>UNA CENA</span><span>✦</span><span>TRES TIEMPOS</span><span>✦</span><span>DOS BEBIDAS</span><span>✦</span><span>UNA NOCHE</span><span>✦</span></div></div>
+<section class="cart" id="peliculas">
+  <div class="cart-h"><h2 class="bb">Carte<i style="color:#E8C58A">lera</i></h2><p>Cada mes, una película distinta.<br>Plazas limitadas por sesión.</p></div>
+  <article class="pr"><div class="pr-img"><img src="cine-pocion.jpg" alt="" loading="lazy" style="object-position:55% 50%"></div>
+<div class="pr-txt"><div class="pr-date bb">29/01<span>Viernes · 20:30</span></div><h3 class="bb">Harry Potter</h3><div class="pr-k">Banquete de Hogwarts</div><p>El banquete del Gran Comedor, el carrito del Expreso y la cerveza de mantequilla.</p><a href="#reservar" class="pr-btn" data-peli="29 ene · Harry Potter">Reservar mesa</a></div></article><article class="pr"><div class="pr-img"><img src="cine-plato.jpg" alt="" loading="lazy" style="object-position:55% 55%"></div>
+<div class="pr-txt"><div class="pr-date bb">19/02<span>Viernes · 20:30</span></div><h3 class="bb">Ratatouille</h3><div class="pr-k">Bistró parisino</div><p>La sopa de Remy y el ratatouille que hace llorar a Ego.</p><a href="#reservar" class="pr-btn" data-peli="19 feb · Ratatouille">Reservar mesa</a></div></article><article class="pr"><div class="pr-img"><img src="cine-mesa.jpg" alt="" loading="lazy" style="object-position:60% 50%"></div>
+<div class="pr-txt"><div class="pr-date bb">19/03<span>Viernes · 20:30</span></div><h3 class="bb">El Señor de los Anillos</h3><div class="pr-k">Cena en la Comarca</div><p>Las setas de los hobbits, el guiso de conejo de Sam y el pan de lembas.</p><a href="#reservar" class="pr-btn" data-peli="19 mar · El Señor de los Anillos">Reservar mesa</a></div></article>
+</section>
+<section class="bell">
+  <div class="bell-h"><div class="pres">Cómo funciona</div><h2>Cuando suena la <i>campanita</i>, llega el plato</h2>
+  <p>No es una cena con la peli de fondo: cada plato tiene su escena, y llega a tu mesa en el momento justo.</p></div>
+  <div class="strip"><div class="frames">
+    <figure class="fr"><img src="cine-mesa.jpg" alt="" loading="lazy" style="object-position:60% 50%"><figcaption><b>01 · Se apagan las luces</b>Primera bebida temática y la carta impresa ya en tu mesa.</figcaption></figure>
+    <figure class="fr"><img src="cinema-sala.jpg" alt="" loading="lazy" style="object-position:30% 50%"><figcaption><b>02 · Suena la campanita 🔔</b>Se acerca una escena con comida. Atento a la pantalla.</figcaption></figure>
+    <figure class="fr"><img src="cine-plato.jpg" alt="" loading="lazy" style="object-position:55% 50%"><figcaption><b>03 · El plato llega a tu mesa</b>Inspirado en la escena. La película no se para.</figcaption></figure>
+    <figure class="fr"><img src="brindis2.jpg" alt="" loading="lazy" style="object-position:58% 40%"><figcaption><b>04 · Créditos finales</b>Segunda bebida y sobremesa para comentarla.</figcaption></figure>
+  </div></div>
 </section>
 
-<section class="cn-sec" id="peliculas">
-  <div class="cn-h2"><div class="cn-k">cada mes, una película distinta</div><h2>Próximas <i>películas</i></h2><div class="cn-line"></div></div>
-  <div class="cfl"><div class="cf"><div class="d">29<small>ene</small></div><div class="n"><b>Harry Potter</b><span>Banquete de Hogwarts y cerveza de mantequilla</span></div><a class="cn-btn" href="#reservar" data-peli="29 ene · Harry Potter">Reservar</a></div><div class="cf"><div class="d">19<small>feb</small></div><div class="n"><b>Ratatouille</b><span>Bistró parisino con el ratatouille de Ego</span></div><a class="cn-btn" href="#reservar" data-peli="19 feb · Ratatouille">Reservar</a></div><div class="cf"><div class="d">19<small>mar</small></div><div class="n"><b>El Señor de los Anillos</b><span>Cena en la Comarca: setas, guiso y pan de lembas</span></div><a class="cn-btn" href="#reservar" data-peli="19 mar · El Señor de los Anillos">Reservar</a></div><div class="cf"><div class="d">23<small>abr</small></div><div class="n"><b>Mamma Mia!</b><span>Isla griega: pulpo, cordero y miel de tomillo</span></div><a class="cn-btn" href="#reservar" data-peli="23 abr · Mamma Mia!">Reservar</a></div><div class="cf"><div class="d">21<small>may</small></div><div class="n"><b>El viaje de Chihiro</b><span>Noche Ghibli: ramen, gyozas y mochi</span></div><a class="cn-btn" href="#reservar" data-peli="21 may · El viaje de Chihiro">Reservar</a></div></div>
-  <p class="cf-note">Mesas de 2 a 4 personas · Menú de 5 tiempos + 2 cócteles · Ven disfrazado si te apetece 🎬</p>
+<section class="hook"><p class="bb">La película que te va a<br><span><i>abrir el apetito</i></span></p></section>
+<section class="cred">
+  <span class="pres">Créditos · tu mesa incluye</span>
+  <div class="cr"><span>Película</span><span></span><b>en pantalla grande</b></div>
+  <div class="cr"><span>Cena temática</span><span></span><b>menú de 3 tiempos</b></div>
+  <div class="cr"><span>Bebidas</span><span></span><b>2 inspiradas en la peli</b></div>
+  <div class="cr"><span>Carta</span><span></span><b>impresa para cada película</b></div>
+  <div class="cr"><span>Regalo</span><span></span><b>sorpresa para llevarte</b></div>
+  <div class="cr"><span>Sobremesa</span><span></span><b>para comentarla</b></div>
+  <div class="cr"><span>Mesas</span><span></span><b>de 2 a 4 personas</b></div>
 </section>
 
-<section class="cn-sec">
-  <div class="cn-h2"><div class="cn-k">todo esto</div><h2>Qué <i>incluye</i></h2><div class="cn-line"></div></div>
-  <div class="cn-inc">
-    <div><em>🎬</em><strong>La película</strong><span>En pantalla grande, con ambiente inspirado en ella</span></div>
-    <div><em>🍽️</em><strong>Menú de 5 tiempos</strong><span>Cena temática: cada plato, una escena</span></div>
-    <div><em>🍸</em><strong>2 cócteles temáticos</strong><span>Inspirados en la película</span></div>
-    <div><em>📜</em><strong>Carta impresa</strong><span>Diseñada para cada película, en tu mesa</span></div>
-    <div><em>🎁</em><strong>Regalo sorpresa</strong><span>Un detalle de la peli para llevarte a casa</span></div>
-    <div><em>🥂</em><strong>Sobremesa</strong><span>Al acabar, para comentarla con el resto de mesas</span></div>
-  </div>
+<section class="dis"><img src="cine-catrina.jpg" alt="Invitada caracterizada en una cena con velas" loading="lazy">
+  <div class="in"><div class="pres">Dress code opcional</div><h2 class="bb">Ven<br><span class="gold">caracterizado</span></h2><p>Cada película tiene su estética. Ven con un guiño y opta al premio al mejor caracterizado de la noche.</p></div>
 </section>
 
-
-
-<section class="cn-sec">
-  <div class="cn-h2"><div class="cn-k">dudas</div><h2>Preguntas <i>frecuentes</i></h2><div class="cn-line"></div></div>
-  <div class="cn-faq">
-    <details open><summary>¿Puedo venir solo?</summary><p>Claro. Las mesas son de 2 a 4, pero si vienes solo te buscamos sitio, y en el cóctel final puedes conocer al resto.</p></details>
-    <details><summary>¿Tengo alergias, se puede adaptar el menú?</summary><p>Sí. Indícalo al reservar y lo tenemos en cuenta.</p></details>
-    <details><summary>¿Hay que ir disfrazado?</summary><p>No, pero si te apetece venir con un guiño a la película, ¡nos encanta!</p></details>
-    <details><summary>¿Y si ya he visto la película?</summary><p>¡Mejor! Verla con su cena temática es otra experiencia: cada plato llega en su escena.</p></details>
-  </div>
-</section>
-
-<section class="cn-res" id="reservar"><div class="cn-sec">
-  <div class="cn-h2"><div class="cn-k">plazas limitadas</div><h2>Reserva tu <i>mesa</i></h2><div class="cn-line"></div></div>
-  <form class="cn-form" id="cnform" novalidate>
-    <div><label for="cnom">Nombre</label><input id="cnom" name="nombre" autocomplete="name" required></div>
-    <div><label for="ctel">Teléfono</label><input id="ctel" name="telefono" type="tel" autocomplete="tel" required></div>
-    <div><label for="peli">Película</label><select name="pelicula" id="peli"><option>29 ene · Harry Potter</option><option>19 feb · Ratatouille</option><option>19 mar · El Señor de los Anillos</option><option>23 abr · Mamma Mia!</option><option>21 may · El viaje de Chihiro</option></select></div>
-    <div><label for="cper">Personas en la mesa</label><select id="cper" name="personas"><option>2</option><option>3</option><option>4</option></select></div>
-    <div class="full"><label for="cnot">Alergias o comentarios</label><input id="cnot" name="notas"></div>
-    <div class="full" style="font-size:14px;opacity:.85"><label style="display:flex;gap:10px;align-items:flex-start;color:#F6EDE3;font-weight:400"><input type="checkbox" id="cacepto" style="width:auto;margin-top:3px"> Acepto la <a href="privacidad.html" style="color:#E8C58A">política de privacidad</a>.</label></div>
-    <button class="cn-btn" type="submit">Reservar mesa</button>
-    <p id="cok" class="full" style="text-align:center;margin:0;color:#E8C58A;font-weight:700"></p>
+<section class="tk-sec" id="reservar">
+  <form class="ticket" id="cnform" novalidate>
+    <div class="tmain">
+      <div class="pres" style="color:#7F2E1A">Admit one · o hasta cuatro</div>
+      <h2 class="bb">Tu entrada</h2>
+      <div class="sub">Reserva tu mesa y te confirmamos por WhatsApp.</div>
+      <div class="tf">
+        <div><label for="cnom">Nombre</label><input id="cnom" name="nombre" autocomplete="name"></div>
+        <div><label for="ctel">Teléfono</label><input id="ctel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div><label for="peli">Película</label><select id="peli" name="pelicula"><option>29 ene · Harry Potter</option><option>19 feb · Ratatouille</option><option>19 mar · El Señor de los Anillos</option></select></div>
+        <div><label for="cper">Personas</label><select id="cper" name="personas"><option>2</option><option>3</option><option>4</option></select></div>
+        <div class="full"><label for="cnot">Alergias o comentarios</label><input id="cnot" name="notas"></div>
+        <label class="chk full"><input type="checkbox" id="cacepto"> Acepto la <a href="privacidad.html" style="color:#7F2E1A">política de privacidad</a>.</label>
+        <p id="cok"></p>
+      </div>
+    </div>
+    <div class="tstub"><div><div class="adm bb">The Vibes<br>Cinema</div><div class="seat" style="margin-top:10px">FILA ✦ MESA ✦ 20:30</div></div><button class="btn-g" type="submit">Reservar</button></div>
   </form>
+</section>
+
+<section class="faq2">
+  <details><summary>¿Puedo venir solo?</summary><p>Claro. Las mesas son de 2 a 4, pero te buscamos sitio, y en la sobremesa puedes conocer al resto.</p></details>
+  <details><summary>¿Se puede adaptar el menú por alergias?</summary><p>Sí, indícalo al reservar.</p></details>
+  <details><summary>¿Hay que ir disfrazado?</summary><p>No, es opcional. Pero hay premio al mejor caracterizado.</p></details>
+  <details><summary>¿Se para la película para servir?</summary><p>No. Suena una campanita para avisarte y el plato llega en su escena, sin cortes.</p></details><details><summary>¿Y si ya he visto la película?</summary><p>Mejor: verla con su cena temática es otra experiencia.</p></details>
+</section>
 <script>
 (function(){
   document.querySelectorAll('[data-peli]').forEach(a=>a.addEventListener('click',()=>{const o=[...document.getElementById('peli').options].find(o=>o.text===a.dataset.peli);if(o)o.selected=true;}));
@@ -434,15 +604,14 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
   f.addEventListener('submit',e=>{e.preventDefault();
     const n=f.nombre.value.trim(),t=f.telefono.value.trim();
     if(!n||t.replace(/\D/g,'').length<9||!document.getElementById('cacepto').checked){ok.textContent='Revisa tu nombre, tu teléfono y la casilla de privacidad.';return}
-    const btn=f.querySelector('button');btn.disabled=true;ok.textContent='Enviando…';
+    const b=f.querySelector('button');b.disabled=true;ok.textContent='Enviando…';
     fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Cinema: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Cinema',Nombre:n,'Teléfono':t,'Película':f.pelicula.value,Personas:f.personas.value,'Alergias o comentarios':f.notas.value.trim()})})
-    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;ok.textContent='¡Gracias, '+n+'! Hemos recibido tu reserva. Te escribimos en breve para confirmar tu mesa.';f.reset();})
-    .catch(()=>{ok.innerHTML='No se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587" style="color:#E8C58A;text-decoration:underline">WhatsApp</a>.'})
-    .finally(()=>{btn.disabled=false});
+    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;ok.textContent='¡Gracias, '+n+'! Te escribimos para confirmar tu mesa.';f.reset();})
+    .catch(()=>{ok.innerHTML='No se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587">WhatsApp</a>.'})
+    .finally(()=>{b.disabled=false});
   });
 })();
 </script>
-</div></section>
 <footer>
   <div class="f-cta">
     <div>
