@@ -193,7 +193,7 @@ section{padding:44px 0}
  <span class="k">Un taller distinto cada mes</span>
  <h2 class="h2 serif">Lo que van a <i>crear</i></h2>
  <p class="lead">Cambiamos de taller para que siempre haya algo nuevo que descubrir.</p>
-  <div class="tcar"><button class="tprev" type="button" aria-label="Anterior" onclick="var t=document.getElementById('tlc');t.scrollBy({left:-t.clientWidth,behavior:'smooth'})">←</button><button class="tnext" type="button" aria-label="Siguiente" onclick="var t=document.getElementById('tlc');t.scrollBy({left:t.clientWidth,behavior:'smooth'})">→</button>
+  <div class="tcar"><button class="tprev" type="button" aria-label="Anterior" onclick="var t=document.getElementById('tlc');if(t.scrollLeft<=8){t.scrollTo({left:t.scrollWidth,behavior:'smooth'})}else{t.scrollBy({left:-t.clientWidth,behavior:'smooth'})}">←</button><button class="tnext" type="button" aria-label="Siguiente" onclick="var t=document.getElementById('tlc');if(t.scrollLeft+t.clientWidth>=t.scrollWidth-8){t.scrollTo({left:0,behavior:'smooth'})}else{t.scrollBy({left:t.clientWidth,behavior:'smooth'})}">→</button>
  <div class="tl" id="tlc">
   <div class="t"><img src="k-t1.jpg" alt="" loading="lazy"><span class="m">Cerámica</span><h3>Figuras pintadas</h3><p>Pintan su propia figura de escayola con colores y pinceles.</p></div>
   <div class="t"><img src="k-pulsera.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="m">Bisutería</span><h3>Pulseras con su nombre</h3><p>Cuentas, letras y estrellas para crear su pulsera única.</p></div>
@@ -214,8 +214,7 @@ section{padding:44px 0}
   <li class="ev"><span class="ev-date"><b>23</b>ene</span><div class="ev-info"><h3>Figuras de cerámica</h3><p>Sábado 23 de enero</p><ul class="ev-ed"><li><b>Pequeños (4-7):</b> pintan su figura de escayola.</li><li><b>Mayores (8-12):</b> pintan una hucha de cerámica con su propio diseño.</li></ul></div><a class="btn ev-b" href="#reservar" data-enc="Figuras de cerámica · 23 de enero">Reservar</a></li>
   <li class="ev"><span class="ev-date"><b>20</b>feb</span><div class="ev-info"><h3>Pulseras</h3><p>Sábado 20 de febrero</p><ul class="ev-ed"><li><b>Pequeños (4-7):</b> con cuentas grandes y las letras de su nombre.</li><li><b>Mayores (8-12):</b> con cuentas pequeñas y abalorios, a su estilo.</li></ul></div><a class="btn ev-b" href="#reservar" data-enc="Pulseras · 20 de febrero">Reservar</a></li>
   <li class="ev"><span class="ev-date"><b>20</b>mar</span><div class="ev-info"><h3>Pintura en lienzo</h3><p>Sábado 20 de marzo</p><ul class="ev-ed"><li><b>Pequeños (4-7):</b> pintan libre con dedos, esponjas y pinceles.</li><li><b>Mayores (8-12):</b> pintan su lienzo con plantillas y pintura acrílica.</li></ul></div><a class="btn ev-b" href="#reservar" data-enc="Pintura en lienzo · 20 de marzo">Reservar</a></li>
-  <li class="ev"><span class="ev-date"><b>17</b>abr</span><div class="ev-info"><h3>Naturaleza</h3><p>Sábado 17 de abril</p><ul class="ev-ed"><li><b>Pequeños (4-7):</b> collage de hojas, ramas y flores.</li><li><b>Mayores (8-12):</b> pintan una maceta y plantan una suculenta.</li></ul></div><a class="btn ev-b" href="#reservar" data-enc="Naturaleza · 17 de abril">Reservar</a></li>
- </ol>
+  </ol>
  <p class="ev-note">Los dos grupos son a la misma hora, de 11:30 a 13:00, cada uno en su mesa. Si tenéis hermanos de distintas edades, venís todos juntos.</p>
 </div></section>
 
@@ -247,7 +246,7 @@ section{padding:44px 0}
   <div class="tm"><div class="fg">
    <div><label class="l" for="knom">Nombre del padre/madre</label><input id="knom" name="nombre" autocomplete="name"></div>
    <div><label class="l" for="ktel">Teléfono</label><input id="ktel" name="telefono" type="tel" autocomplete="tel"></div>
-   <div class="full"><label class="l" for="kenc">Encuentro</label><select id="kenc" name="encuentro"><option>Figuras de cerámica · 23 de enero</option><option>Pulseras · 20 de febrero</option><option>Pintura en lienzo · 20 de marzo</option><option>Naturaleza · 17 de abril</option></select></div>
+   <div class="full"><label class="l" for="kenc">Encuentro</label><select id="kenc" name="encuentro"><option>Figuras de cerámica · 23 de enero</option><option>Pulseras · 20 de febrero</option><option>Pintura en lienzo · 20 de marzo</option></select></div>
    <div class="full"><label class="l" for="kgr">Grupo</label><select id="kgr" name="grupo"><option>Pequeños · 4 a 7 años</option><option>Mayores · 8 a 12 años</option><option>Hermanos en los dos grupos</option></select></div>
    <div><label class="l" for="kn">Número de niños</label><select id="kn" name="ninos"><option>1</option><option>2</option><option>3</option></select></div>
    <div><label class="l" for="kad">Número de adultos</label><select id="kad" name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
@@ -289,4 +288,4 @@ fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POS
 </script>
 <script>document.querySelectorAll('[data-enc]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('kenc').value=a.dataset.enc}));</script>
 <script>(function(){var t=document.getElementById('topbar');function f(){t.classList.toggle('on',scrollY>40)}addEventListener('scroll',f,{passive:true});f()})();</script>
-</body></html>
+<script>(function(){var t=document.getElementById('tlc');if(!t)return;var x0=0,s0=0;t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;s0=t.scrollLeft},{passive:true});t.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0,max=t.scrollWidth-t.clientWidth;if(s0>=max-8&&dx<-40){t.scrollTo({left:0,behavior:'smooth'})}else if(s0<=8&&dx>40){t.scrollTo({left:max,behavior:'smooth'})}},{passive:true})})();</script></body></html>
