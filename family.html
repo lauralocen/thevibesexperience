@@ -154,11 +154,29 @@ section{padding:44px 0}
 .tm2 p{font-size:15px;opacity:.8}
 .bebe{margin-top:18px;font-size:16px;opacity:.95}.bebe b{color:var(--duck)}
 @media(max-width:900px){.thead{grid-template-columns:none;gap:24px}.temas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.temas>*{scroll-snap-align:start}.tm2 h3{font-size:23px}}
+
+.ne{display:none}#encuentros{scroll-margin-top:90px}
+@media(max-width:900px){.ne{display:inline-block;margin-left:auto;font:700 12px "DM Sans";color:#2B1A12;background:#E8C58A;padding:8px 13px;border-radius:999px;text-decoration:none;white-space:nowrap}}
+
+.hb,.mm{display:none}
+@media(max-width:900px){
+.top{padding:10px 14px!important}.top .logo{gap:7px;margin:0}.top .logo i{width:96px!important}.top .logo b{font-size:9px;letter-spacing:.22em;padding:4px 8px}
+.ne{font-size:11px!important;padding:7px 10px!important}
+.hb{display:flex;flex-direction:column;justify-content:center;gap:4px;width:34px;height:34px;margin-left:8px;border:0;background:none;padding:6px;cursor:pointer;flex:none}
+.hb span{display:block;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.mopen .hb span:nth-child(1){transform:translateY(6px) rotate(45deg)}.mopen .hb span:nth-child(2){opacity:0}.mopen .hb span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mm{display:block;position:fixed;inset:0;z-index:49;background:rgba(43,26,18,.97);opacity:0;pointer-events:none;transition:opacity .3s}
+.mopen .mm{opacity:1;pointer-events:auto}.mopen{overflow:hidden}.mopen .top{background:transparent!important;box-shadow:none!important}
+.mm nav{display:flex;flex-direction:column;gap:6px;padding:110px 30px 30px}
+.mm a{font-family:"DM Serif Display",serif;font-size:32px;color:#F6EDE3;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(246,237,227,.12)}
+.mm a.mr{margin-top:22px;border:0;font:700 16px "DM Sans";background:#E8C58A;color:#2B1A12;text-align:center;padding:16px;border-radius:999px}
+}
 </style></head><body>
 
 <header class="hero">
  <img src="k-hero.jpg" alt="Niños en un taller creativo en Barcelona">
- <div class="top" id="topbar"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>FAMILY</b></a><nav class="nr"><a href="#como">Cómo funciona</a><a href="#grupos">Edades</a><a href="#talleres">Talleres</a><a href="#padres">Padres</a><a href="#preguntas">Preguntas</a><a class="nb" href="#reservar">Reservar</a></nav></div>
+ <div class="mm" onclick="if(event.target.tagName==='A'||event.target===this)document.body.classList.remove('mopen')"><nav><a href="#como">Cómo funciona</a><a href="#grupos">Edades</a><a href="#talleres">Talleres</a><a href="#encuentros">Próximos encuentros</a><a href="#padres">Padres</a><a href="#preguntas">Preguntas</a><a class="mr" href="#reservar">Reservar plaza</a></nav></div>
+ <div class="top" id="topbar"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>FAMILY</b></a><a class="ne" href="#encuentros">Próximos encuentros</a><button class="hb" type="button" aria-label="Menú" onclick="document.body.classList.toggle('mopen')"><span></span><span></span><span></span></button><nav class="nr"><a href="#como">Cómo funciona</a><a href="#grupos">Edades</a><a href="#talleres">Talleres</a><a href="#encuentros">Encuentros</a><a href="#padres">Padres</a><a href="#preguntas">Preguntas</a><a class="nb" href="#reservar">Reservar</a></nav></div>
  <div class="hin">
   <span class="k">Taller para niños + vermut para padres · Barcelona</span>
   <h1 class="serif">The Vibes <i>Family</i></h1>
@@ -209,7 +227,7 @@ section{padding:44px 0}
   <div class="t"><div class="tph"><span>Carnaval</span></div><span class="m">Carnaval</span><h3>Máscaras</h3><p>Cartulina, pintura, gomets y plumas para su máscara.</p></div>
  </div>
  </div>
- <h3 class="evh serif">Próximos <i>encuentros</i></h3>
+ <h3 class="evh serif" id="encuentros">Próximos <i>encuentros</i></h3>
  <ol class="evs">
   <li class="ev"><span class="ev-date"><b>23</b>ene</span><div class="ev-info"><h3>Figuras de cerámica</h3><p>Sábado 23 de enero</p><ul class="ev-ed"><li><b>Pequeños (4-7):</b> pintan su figura de escayola.</li><li><b>Mayores (8-12):</b> pintan una hucha de cerámica con su propio diseño.</li></ul></div><a class="btn ev-b" href="#reservar" data-enc="Figuras de cerámica · 23 de enero">Reservar</a></li>
   <li class="ev"><span class="ev-date"><b>20</b>feb</span><div class="ev-info"><h3>Pulseras</h3><p>Sábado 20 de febrero</p><ul class="ev-ed"><li><b>Pequeños (4-7):</b> con cuentas grandes y las letras de su nombre.</li><li><b>Mayores (8-12):</b> con cuentas pequeñas y abalorios, a su estilo.</li></ul></div><a class="btn ev-b" href="#reservar" data-enc="Pulseras · 20 de febrero">Reservar</a></li>
