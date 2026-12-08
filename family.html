@@ -257,8 +257,9 @@ section{padding:44px 0}
    <div><label class="l" for="knom">Nombre del padre/madre</label><input id="knom" name="nombre" autocomplete="name"></div>
    <div><label class="l" for="ktel">Teléfono</label><input id="ktel" name="telefono" type="tel" autocomplete="tel"></div>
    <div class="full"><label class="l" for="kenc">Encuentro</label><select id="kenc" name="encuentro"><option>Figuras de cerámica · 23 de enero</option><option>Pulseras · 20 de febrero</option><option>Pintura en lienzo · 20 de marzo</option><option>Naturaleza · 17 de abril</option></select></div>
-   <div><label class="l" for="kgr">Grupo</label><select id="kgr" name="grupo"><option>Pequeños · 4 a 7 años · mañana</option><option>Mayores · 8 a 12 años · tarde</option></select></div>
+   <div class="full"><label class="l" for="kgr">Grupo</label><select id="kgr" name="grupo"><option>Pequeños · 4 a 7 años · mañana</option><option>Mayores · 8 a 12 años · tarde</option></select></div>
    <div><label class="l" for="kn">Número de niños</label><select id="kn" name="ninos"><option>1</option><option>2</option><option>3</option></select></div>
+   <div><label class="l" for="kad">Número de adultos</label><select id="kad" name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
    <div class="full"><label class="l" for="ked">Nombre y edad de cada niño</label><input id="ked" name="edades" placeholder="Ej.: Martina, 5 años"></div>
    <div class="full"><label class="l" for="kal">Alergias o comentarios</label><input id="kal" name="alergias"></div>
    <label class="chk full"><input type="checkbox" id="kfoto"> Autorizo fotos de mi hijo/a durante el taller para las redes de The Vibes (opcional).</label>
@@ -290,7 +291,7 @@ section{padding:44px 0}
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nombre.value.trim(),t=f.telefono.value.trim();
 if(!n||t.replace(/\D/g,'').length<9||!document.getElementById('kpriv').checked){ok.textContent='Revisa el nombre, el teléfono y la casilla de privacidad.';return}
 const b=f.querySelector('button');b.disabled=true;ok.textContent='Enviando…';
-fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Family: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Family',Nombre:n,'Teléfono':t,Encuentro:f.encuentro.value,Grupo:f.grupo.value,'Número de niños':f.ninos.value,'Niños y edades':f.edades.value.trim(),'Alergias o comentarios':f.alergias.value.trim(),'Autoriza fotos':document.getElementById('kfoto').checked?'Sí':'No'})})
+fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Family: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Family',Nombre:n,'Teléfono':t,Encuentro:f.encuentro.value,Grupo:f.grupo.value,'Número de niños':f.ninos.value,'Número de adultos':f.adultos.value,'Niños y edades':f.edades.value.trim(),'Alergias o comentarios':f.alergias.value.trim(),'Autoriza fotos':document.getElementById('kfoto').checked?'Sí':'No'})})
 .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;ok.textContent='¡Gracias, '+n+'! Te escribimos para confirmar la plaza.';f.reset();})
 .catch(()=>{ok.innerHTML='No se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587">WhatsApp</a>.'}).finally(()=>{b.disabled=false});});})();
 </script>
