@@ -292,6 +292,19 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
 .hthumbs figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
 .hthumbs figcaption{position:absolute;z-index:1;left:10px;bottom:7px;font-size:12px;font-weight:700;color:#fff}
 }
+
+.hb,.mm{display:none}
+@media(max-width:900px){
+nav .wrap{flex-wrap:nowrap;gap:10px}nav .logo img{height:30px}nav .btn{margin-left:auto;min-height:36px;padding:6px 14px;font-size:13px}
+.hb{display:flex;flex-direction:column;justify-content:center;gap:4px;width:38px;height:38px;border:0;background:#2B1A12;border-radius:50%;padding:0 11px;cursor:pointer;flex:none;-webkit-appearance:none;appearance:none;position:relative;z-index:12}
+.hb span{display:block;width:16px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.mopen .hb span:nth-child(1){transform:translateY(6px) rotate(45deg)}.mopen .hb span:nth-child(2){opacity:0}.mopen .hb span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mm{display:block;position:fixed;inset:0;z-index:30;background:rgba(43,26,18,.97);opacity:0;pointer-events:none;transition:opacity .3s}
+.mopen .mm{opacity:1;pointer-events:auto}.mopen{overflow:hidden}.mopen nav{background:transparent!important;z-index:31}
+.mmn{display:flex;flex-direction:column;gap:6px;padding:100px 30px 30px}
+.mm a{font-family:"DM Serif Display",serif;font-size:32px;color:#F6EDE3;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(246,237,227,.12)}
+.mm a.mr{margin-top:22px;border:0;font:700 16px "DM Sans",sans-serif;background:#E8C58A;color:#2B1A12;text-align:center;padding:16px;border-radius:999px}
+}
 </style>
 <meta name="description" content="Taller creativo + cena gastronómica en Barcelona, un viernes al mes. Grupos de máximo 16 personas en un restaurante sorpresa: un plan original para conocer gente nueva.">
 <link rel="canonical" href="https://thevibesexperience.es/atelier">
@@ -311,8 +324,10 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-unde
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
     <a class="btn btn-duck" href="#reservar">Reservar plaza</a>
+    <button class="hb" type="button" aria-label="Menú" onclick="document.body.classList.toggle('mopen')"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="mm" onclick="if(event.target.tagName==='A'||event.target===this)document.body.classList.remove('mopen')"><div class="mmn"><a href="#encuentros">Próximos encuentros</a><a href="#como-funciona">Cómo funciona</a><a href="#talleres">Talleres</a><a href="#incluye">Qué incluye</a><a href="#preguntas">Preguntas</a><a class="mr" href="#reservar">Reservar plaza</a></div></div>
 
 <header class="hero band" id="inicio">
   <div class="wrap hero-grid">
