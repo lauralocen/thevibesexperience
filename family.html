@@ -72,7 +72,8 @@ section{padding:64px 0}
 .g dt{font:700 11px "DM Sans";letter-spacing:.2em;text-transform:uppercase;opacity:.6;padding-top:3px}
 /* talleres */
 .tl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.tl::-webkit-scrollbar{display:none}.tl>*{scroll-snap-align:start}
-.tnav{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}.tnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--o);background:transparent;color:var(--o);font-size:20px;cursor:pointer}.tnav button:hover{background:var(--o);color:#fff}
+.tcar{position:relative}.tcar>button{position:absolute;top:37%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--o);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(43,26,18,.25)}.tcar>button:hover{background:var(--o);color:#fff}.tprev{left:-24px}.tnext{right:-24px}
+@media(max-width:900px){.tcar>button{display:none}}
 .tph{width:100%;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,var(--duck),#d9a86a);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}.tph span{font-family:"DM Serif Display",serif;font-size:30px;color:var(--o);line-height:1.1}
 .t img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
 .t .m{font:700 11px "DM Sans";letter-spacing:.24em;text-transform:uppercase;color:var(--o);margin-top:18px;display:block}
@@ -172,8 +173,7 @@ section{padding:44px 0}
 <section class="how" id="como"><div class="wrap howg">
  <img src="k-monitora.jpg" alt="" loading="lazy" style="object-position:50% 40%">
  <div>
-  <span class="k">Cómo funciona</span>
-  <h2 class="h2 serif">Así es un finde <i>The Vibes Family</i></h2>
+  <h2 class="h2 serif">Cómo <i>funciona</i></h2>
   <div class="steps">
    <div class="st"><span>01</span><div><b>Llegáis</b><p>Os recibimos y cada niño se une a su grupo, con sus monitoras.</p></div></div>
    <div class="st"><span>02</span><div><b>Ellos crean</b><p>Hora y media de taller creativo, en su propia mesa y con sus monitoras.</p></div></div>
@@ -197,7 +197,7 @@ section{padding:44px 0}
  <span class="k">Un taller distinto cada mes</span>
  <h2 class="h2 serif">Lo que van a <i>crear</i></h2>
  <p class="lead">Cambiamos de taller para que siempre haya algo nuevo que descubrir.</p>
- <div class="tnav"><button type="button" aria-label="Anterior" onclick="var t=document.getElementById('tlc');t.scrollBy({left:-t.clientWidth,behavior:'smooth'})">←</button><button type="button" aria-label="Siguiente" onclick="var t=document.getElementById('tlc');t.scrollBy({left:t.clientWidth,behavior:'smooth'})">→</button></div>
+  <div class="tcar"><button class="tprev" type="button" aria-label="Anterior" onclick="var t=document.getElementById('tlc');t.scrollBy({left:-t.clientWidth,behavior:'smooth'})">←</button><button class="tnext" type="button" aria-label="Siguiente" onclick="var t=document.getElementById('tlc');t.scrollBy({left:t.clientWidth,behavior:'smooth'})">→</button>
  <div class="tl" id="tlc">
   <div class="t"><img src="k-t1.jpg" alt="" loading="lazy"><span class="m">Cerámica</span><h3>Figuras pintadas</h3><p>Pintan su propia figura de escayola con colores y pinceles.</p></div>
   <div class="t"><img src="k-pulsera.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="m">Bisutería</span><h3>Pulseras con su nombre</h3><p>Cuentas, letras y estrellas para crear su pulsera única.</p></div>
@@ -211,6 +211,7 @@ section{padding:44px 0}
   <div class="t"><div class="tph"><span>Decoración</span></div><span class="m">Decoración</span><h3>Marco de fotos</h3><p>Un marco de madera decorado con botones, conchas o pegatinas.</p></div>
   <div class="t"><div class="tph"><span>Lana</span></div><span class="m">Lana</span><h3>Llaveros de pompones</h3><p>Pompones de colores para colgar en la mochila.</p></div>
   <div class="t"><div class="tph"><span>Carnaval</span></div><span class="m">Carnaval</span><h3>Máscaras</h3><p>Cartulina, pintura, gomets y plumas para su máscara.</p></div>
+ </div>
  </div>
  <h3 class="evh serif">Próximos <i>encuentros</i></h3>
  <ol class="evs">
