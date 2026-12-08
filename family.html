@@ -132,6 +132,16 @@ section{padding:44px 0}
 .duo small{font-size:14px;opacity:.85;line-height:1.4;display:block}
 @media(max-width:900px){.duo b{font-size:19px}.duo>a{padding:12px 14px}.duo small{font-size:12.5px}}
 .duo i.ar{font-style:normal;color:var(--duck);margin-left:4px}
+.evh{font-weight:400;font-size:clamp(32px,3.6vw,44px);margin:64px 0 0}.evh i{color:var(--o)}
+.evs{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:980px}
+.ev{background:#fff;border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 6px 0 rgba(158,59,34,.25)}
+.ev-date{background:var(--o);color:#fff;border-radius:12px;width:72px;padding:8px 0;text-align:center;line-height:1;text-transform:uppercase;font-size:13px;font-weight:700}
+.ev-date b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;margin-bottom:4px}
+.ev-info h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(19px,2vw,24px);color:var(--o)}
+.ev-info p{margin-top:4px;font-size:15px;opacity:.8}.ev-alt i{font-style:normal}
+.ev-b{background:var(--o);color:#fff;padding:11px 22px}
+.ev-note{margin-top:20px;font-size:15px;opacity:.8}
+@media(max-width:640px){.ev{gap:12px;padding:12px}.ev-date{width:56px;font-size:11px}.ev-date b{font-size:24px}.ev-info h3{font-size:17px}.ev-info p{font-size:12.5px}.ev-alt{display:block}.ev-alt i{display:none}.ev-b{padding:9px 14px;font-size:14px}}
 .thead{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}.thead img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
 .temas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
 .tm2{background:#fff;border-radius:10px;padding:26px 24px;border:1px solid rgba(43,26,18,.08)}
@@ -144,7 +154,7 @@ section{padding:44px 0}
 
 <header class="hero">
  <img src="k-hero.jpg" alt="Niños en un taller creativo en Barcelona">
- <div class="top" id="topbar"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>FAMILY</b></a><nav class="nr"><a href="#como">Cómo funciona</a><a href="#grupos">Grupos</a><a href="#talleres">Talleres</a><a href="#padres">Padres</a><a href="#preguntas">Preguntas</a><a class="nb" href="#reservar">Reservar</a></nav></div>
+ <div class="top" id="topbar"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>FAMILY</b></a><nav class="nr"><a href="#como">Cómo funciona</a><a href="#grupos">Edades</a><a href="#talleres">Talleres</a><a href="#padres">Padres</a><a href="#preguntas">Preguntas</a><a class="nb" href="#reservar">Reservar</a></nav></div>
  <div class="hin">
   <span class="k">Taller para niños + vermut para padres · Barcelona</span>
   <h1 class="serif">The Vibes <i>Family</i></h1>
@@ -200,6 +210,14 @@ section{padding:44px 0}
   <div class="t"><img src="k-t3.jpg" alt="" loading="lazy"><span class="m">Pintura</span><h3>Su primer lienzo</h3><p>Pintan un cuadro de verdad en un lienzo para colgar en casa.</p></div>
   <div class="t"><img src="k-t5.jpg" alt="" loading="lazy" style="object-position:55% 50%"><span class="m">Naturaleza</span><h3>Collage de hojas</h3><p>Hojas, ramas y flores para crear animales y paisajes.</p></div>
  </div>
+ <h3 class="evh serif">Próximos <i>encuentros</i></h3>
+ <ol class="evs">
+  <li class="ev"><span class="ev-date"><b>23</b>ene</span><div class="ev-info"><h3>Figuras pintadas</h3><p>Sábado 23 de enero<span class="ev-alt"><i> · </i>Pequeños (4-7) 10:30 · Mayores (8-12) 17:00</span></p></div><a class="btn ev-b" href="#reservar" data-enc="Figuras pintadas · 23 de enero">Reservar</a></li>
+  <li class="ev"><span class="ev-date"><b>20</b>feb</span><div class="ev-info"><h3>Pulseras con su nombre</h3><p>Sábado 20 de febrero<span class="ev-alt"><i> · </i>Pequeños (4-7) 10:30 · Mayores (8-12) 17:00</span></p></div><a class="btn ev-b" href="#reservar" data-enc="Pulseras con su nombre · 20 de febrero">Reservar</a></li>
+  <li class="ev"><span class="ev-date"><b>20</b>mar</span><div class="ev-info"><h3>Su primer lienzo</h3><p>Sábado 20 de marzo<span class="ev-alt"><i> · </i>Pequeños (4-7) 10:30 · Mayores (8-12) 17:00</span></p></div><a class="btn ev-b" href="#reservar" data-enc="Su primer lienzo · 20 de marzo">Reservar</a></li>
+  <li class="ev"><span class="ev-date"><b>17</b>abr</span><div class="ev-info"><h3>Collage de hojas</h3><p>Sábado 17 de abril<span class="ev-alt"><i> · </i>Pequeños (4-7) 10:30 · Mayores (8-12) 17:00</span></p></div><a class="btn ev-b" href="#reservar" data-enc="Collage de hojas · 17 de abril">Reservar</a></li>
+ </ol>
+ <p class="ev-note">En cada encuentro hay dos sesiones: los pequeños por la mañana y los mayores por la tarde.</p>
 </div></section>
 
 
@@ -238,6 +256,7 @@ section{padding:44px 0}
   <div class="tm"><div class="fg">
    <div><label class="l" for="knom">Nombre del padre/madre</label><input id="knom" name="nombre" autocomplete="name"></div>
    <div><label class="l" for="ktel">Teléfono</label><input id="ktel" name="telefono" type="tel" autocomplete="tel"></div>
+   <div class="full"><label class="l" for="kenc">Encuentro</label><select id="kenc" name="encuentro"><option>Figuras pintadas · 23 de enero</option><option>Pulseras con su nombre · 20 de febrero</option><option>Su primer lienzo · 20 de marzo</option><option>Collage de hojas · 17 de abril</option></select></div>
    <div><label class="l" for="kgr">Grupo</label><select id="kgr" name="grupo"><option>Pequeños · 4 a 7 años · mañana</option><option>Mayores · 8 a 12 años · tarde</option></select></div>
    <div><label class="l" for="kn">Número de niños</label><select id="kn" name="ninos"><option>1</option><option>2</option><option>3</option></select></div>
    <div class="full"><label class="l" for="ked">Nombre y edad de cada niño</label><input id="ked" name="edades" placeholder="Ej.: Martina, 5 años"></div>
@@ -271,9 +290,10 @@ section{padding:44px 0}
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nombre.value.trim(),t=f.telefono.value.trim();
 if(!n||t.replace(/\D/g,'').length<9||!document.getElementById('kpriv').checked){ok.textContent='Revisa el nombre, el teléfono y la casilla de privacidad.';return}
 const b=f.querySelector('button');b.disabled=true;ok.textContent='Enviando…';
-fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Family: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Family',Nombre:n,'Teléfono':t,Grupo:f.grupo.value,'Número de niños':f.ninos.value,'Niños y edades':f.edades.value.trim(),'Alergias o comentarios':f.alergias.value.trim(),'Autoriza fotos':document.getElementById('kfoto').checked?'Sí':'No'})})
+fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Family: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Family',Nombre:n,'Teléfono':t,Encuentro:f.encuentro.value,Grupo:f.grupo.value,'Número de niños':f.ninos.value,'Niños y edades':f.edades.value.trim(),'Alergias o comentarios':f.alergias.value.trim(),'Autoriza fotos':document.getElementById('kfoto').checked?'Sí':'No'})})
 .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;ok.textContent='¡Gracias, '+n+'! Te escribimos para confirmar la plaza.';f.reset();})
 .catch(()=>{ok.innerHTML='No se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587">WhatsApp</a>.'}).finally(()=>{b.disabled=false});});})();
 </script>
+<script>document.querySelectorAll('[data-enc]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('kenc').value=a.dataset.enc}));</script>
 <script>(function(){var t=document.getElementById('topbar');function f(){t.classList.toggle('on',scrollY>40)}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body></html>
