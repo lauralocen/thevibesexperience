@@ -228,24 +228,16 @@ section{padding:44px 0}
   <h2 class="serif">Mientras ellos crean, <i>tú también haces tribu</i></h2>
   <p>Ser padre o madre a veces es solitario. En The Vibes Family tienes tu propia mesa para tomar algo con calma y conocer a otras familias con tus mismas inquietudes, mientras tus hijos están a un paso.</p>
   <p class="bebe"><b>Por la mañana:</b> vermut, vino o refresco con aperitivo. <b>Por la tarde:</b> merienda o café.</p>
-  <div class="tema"><b>Cada encuentro, un tema distinto sobre la mesa.</b> Un tema para romper el hielo y hablar de lo que os preocupa, sin juicios. Algunos días lo abre una experta invitada con una charla breve. Después, vermut y conversación con otras familias.</div>
+  <div class="tema"><b>Cada encuentro, un tema distinto sobre la mesa.</b> Un rato para compartir ideas y experiencias con otros padres, sin juicios. Algunos días lo abre una experta invitada con una charla breve. Después, vermut y conversación con otras familias.</div>
  </div>
 </section>
 
 <section id="temas"><div class="wrap">
  <div class="thead"><div>
- <span class="k">Para los padres · Un tema distinto cada encuentro</span>
+ <span class="k">Para los padres</span>
  <h2 class="h2 serif">De qué <i>hablaremos</i></h2>
- <p class="lead">Ven a hablar de lo que te preocupa. Cada encuentro tiene un tema para romper el hielo y, algunos días, una experta invitada con una charla breve.</p>
+ <p class="lead">Cada grupo habla de lo que le interesa: la comida, las pantallas, el sueño, los planes de finde… Y algunos días viene una experta invitada con una charla breve.</p>
  </div><img src="k-padres-charla.jpg" alt="Padres escuchando una charla" loading="lazy"></div>
- <div class="temas">
-  <div class="tm2"><div class="n">01</div><h3>Meriendas sanas y fáciles</h3><p>Ideas rápidas para el día a día que de verdad se comen.</p></div>
-  <div class="tm2"><div class="n">02</div><h3>Planes sin pantallas</h3><p>Qué hacer en casa y fuera para que no echen de menos la tablet.</p></div>
-  <div class="tm2"><div class="n">03</div><h3>Planes en familia por Barcelona</h3><p>Parques, sitios y actividades que os han funcionado.</p></div>
-  <div class="tm2"><div class="n">04</div><h3>Rutinas de sueño</h3><p>Qué os funciona en casa para que la noche sea más tranquila.</p></div>
-  <div class="tm2"><div class="n">05</div><h3>Que les guste leer</h3><p>Libros, cuentos y trucos para engancharles a la lectura.</p></div>
-  <div class="tm2"><div class="n">06</div><h3>Cumpleaños sin agobios</h3><p>Ideas, sitios y cómo organizarlos sin volverse loco.</p></div>
- </div>
 </div></section>
 
 
@@ -261,6 +253,7 @@ section{padding:44px 0}
    <div><label class="l" for="kn">Número de niños</label><select id="kn" name="ninos"><option>1</option><option>2</option><option>3</option></select></div>
    <div><label class="l" for="kad">Número de adultos</label><select id="kad" name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
    <div class="full"><label class="l" for="ked">Nombre y edad de cada niño</label><input id="ked" name="edades" placeholder="Ej.: Martina, 5 años"></div>
+   <div class="full"><label class="l" for="ktema">¿De qué te apetecería hablar? (opcional)</label><input id="ktema" name="tema" placeholder="Ej.: ideas de meriendas, planes sin pantallas…"></div>
    <div class="full"><label class="l" for="kal">Alergias o comentarios</label><input id="kal" name="alergias"></div>
    <label class="chk full"><input type="checkbox" id="kfoto"> Autorizo fotos de mi hijo/a durante el taller para las redes de The Vibes (opcional).</label>
    <label class="chk full"><input type="checkbox" id="kpriv"> Acepto la <a href="privacidad.html" style="color:var(--o)">política de privacidad</a>.</label>
@@ -291,7 +284,7 @@ section{padding:44px 0}
 f.addEventListener('submit',e=>{e.preventDefault();const n=f.nombre.value.trim(),t=f.telefono.value.trim();
 if(!n||t.replace(/\D/g,'').length<9||!document.getElementById('kpriv').checked){ok.textContent='Revisa el nombre, el teléfono y la casilla de privacidad.';return}
 const b=f.querySelector('button');b.disabled=true;ok.textContent='Enviando…';
-fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Family: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Family',Nombre:n,'Teléfono':t,Encuentro:f.encuentro.value,Grupo:f.grupo.value,'Número de niños':f.ninos.value,'Número de adultos':f.adultos.value,'Niños y edades':f.edades.value.trim(),'Alergias o comentarios':f.alergias.value.trim(),'Autoriza fotos':document.getElementById('kfoto').checked?'Sí':'No'})})
+fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva reserva The Vibes Family: '+n,_template:'table',_captcha:'false',Experiencia:'The Vibes Family',Nombre:n,'Teléfono':t,Encuentro:f.encuentro.value,Grupo:f.grupo.value,'Número de niños':f.ninos.value,'Número de adultos':f.adultos.value,'Niños y edades':f.edades.value.trim(),'Tema para hablar':f.tema.value.trim(),'Alergias o comentarios':f.alergias.value.trim(),'Autoriza fotos':document.getElementById('kfoto').checked?'Sí':'No'})})
 .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;ok.textContent='¡Gracias, '+n+'! Te escribimos para confirmar la plaza.';f.reset();})
 .catch(()=>{ok.innerHTML='No se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587">WhatsApp</a>.'}).finally(()=>{b.disabled=false});});})();
 </script>
