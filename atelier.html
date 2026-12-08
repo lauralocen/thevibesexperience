@@ -151,10 +151,9 @@ nav.solid{background:var(--o)}
 .tdots button.on{width:22px;background:var(--o)}
 @media(max-width:640px){
 .tview{overflow:hidden;margin-inline:calc(-1*max(5vw,16px))}
-.tgrid{display:flex;gap:14px;padding:4px max(5vw,16px) 16px;position:relative;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;will-change:transform}
-.tgrid.anim{transition:transform .35s ease}
-.tcard{flex:0 0 80%}
-.tcard.clone{display:flex}
+.tgrid{display:flex;gap:14px;padding:4px max(5vw,16px) 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.tgrid::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 80%;scroll-snap-align:center}
 .tdots{display:flex}
 }
 .gal{padding-top:0}
@@ -564,26 +563,18 @@ nav .wrap{flex-wrap:nowrap;gap:10px}nav .logo img{height:30px}nav .btn{margin-le
   const nv=document.querySelector('nav');const sc=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
   const tg=document.querySelector('.tgrid'), tv=document.querySelector('.tview'), td=document.getElementById('tdots');
   if(tg&&tv&&td){
-    const orig=[...tg.children], N=orig.length;
-    const cl=c=>{const k=c.cloneNode(true);k.classList.add('clone');k.setAttribute('aria-hidden','true');return k};
-    tg.prepend(cl(orig[N-1])); tg.append(cl(orig[0]));
-    const all=[...tg.children];
-    td.innerHTML=orig.map((c,i)=>'<button type="button" aria-label="Taller '+(i+1)+'"></button>').join('');
+    const cards=[...tg.children], N=cards.length;
+    td.innerHTML=cards.map((c,i)=>'<button type="button" aria-label="Taller '+(i+1)+'"></button>').join('');
     const dots=[...td.children];
-    let idx=1, x0=null, dx=0;
-    const mob=()=>matchMedia('(max-width:640px)').matches;
-    const pos=i=>-(all[i].offsetLeft)+(tv.clientWidth-all[i].offsetWidth)/2;
-    const paint=(anim,extra=0)=>{if(!mob()){tg.style.transform='';return}tg.classList.toggle('anim',anim);tg.style.transform='translateX('+(pos(idx)+extra)+'px)';const k=(idx-1+N)%N;dots.forEach((d,n)=>d.classList.toggle('on',n===k))};
-    const goTo=i=>{idx=i;paint(true)};
-    tg.addEventListener('transitionend',()=>{if(idx===N+1){idx=1;paint(false)}else if(idx===0){idx=N;paint(false)}});
-    let y0=0, ax=null, t0=0;
-    const end=()=>{if(x0===null)return;const h=ax==='x';x0=null;ax=null;if(!h){paint(true);return}const v=Math.abs(dx)/Math.max(1,Date.now()-t0);if(Math.abs(dx)>tv.clientWidth*.12||(v>.3&&Math.abs(dx)>12))goTo(Math.max(0,Math.min(N+1,idx+(dx<0?1:-1))));else paint(true)};
-    tg.addEventListener('touchstart',e=>{if(!mob())return;if(idx===N+1){idx=1;paint(false)}else if(idx===0){idx=N;paint(false)}x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;ax=null;t0=Date.now();tg.classList.remove('anim')},{passive:true});
-    tg.addEventListener('touchmove',e=>{if(x0===null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(!ax){if(Math.abs(mx)<6&&Math.abs(my)<6)return;ax=Math.abs(mx)>Math.abs(my)?'x':'y'}if(ax==='y'){x0=null;ax=null;paint(true);return}e.preventDefault();dx=mx;paint(false,dx)},{passive:false});
-    tg.addEventListener('touchend',end);tg.addEventListener('touchcancel',end);
-    dots.forEach((d,n)=>d.addEventListener('click',()=>goTo(n+1)));
-    let lw=innerWidth; addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;paint(false)}});
-    paint(false);
+    const cur=()=>{const c=tg.scrollLeft+tg.clientWidth/2;let b=0,bd=1e9;cards.forEach((k,n)=>{const d=Math.abs(k.offsetLeft+k.offsetWidth/2-c);if(d<bd){bd=d;b=n}});return b};
+    const paint=()=>{const k=cur();dots.forEach((d,n)=>d.classList.toggle('on',n===k))};
+    const go=n=>{const k=cards[n];tg.scrollTo({left:k.offsetLeft+k.offsetWidth/2-tg.clientWidth/2,behavior:'smooth'})};
+    tg.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});
+    dots.forEach((d,n)=>d.addEventListener('click',()=>go(n)));
+    let x0=0,s0=0;
+    tg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;s0=tg.scrollLeft},{passive:true});
+    tg.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,max=tg.scrollWidth-tg.clientWidth;if(s0>=max-8&&dx<-40)go(0);else if(s0<=8&&dx>40)go(N-1)},{passive:true});
+    paint();
   }
 
   document.querySelectorAll('[data-enc]').forEach(a=>a.addEventListener('click',()=>{const sel=document.getElementById('taller');for(const o of sel.options){if(o.text.startsWith(a.dataset.enc)){sel.value=o.value}}}));
