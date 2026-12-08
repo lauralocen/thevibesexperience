@@ -61,7 +61,7 @@ br.m{display:none}
 .avisa .pv{display:block;font-size:11px;opacity:.6;margin-top:8px}.avisa .pv a{color:inherit}.avisa .ok[hidden]{display:none!important}.avisa .ok{display:block;font-size:14px;color:#E8C58A;margin-top:10px}
 @media(max-width:820px){.avisa{margin-top:12px}.avisa .al{font-size:12px;margin-bottom:8px}.avisa input{font-size:16px;padding:8px 12px}.avisa button{font-size:13px;padding:9px 14px}.avisa .pv{font-size:10px}}
 
-.tix{display:none}.tix .serif{font-family:"DM Serif Display",serif;font-weight:400}
+.hd2{display:none}@media(min-width:821px){.hm{display:none}.hd2{display:inline}}.tix{display:none}.tix .serif{font-family:"DM Serif Display",serif;font-weight:400}
 @media(max-width:820px){
 .split{display:none!important}.tix{display:block;background:#2B1A12;color:#F6EDE3;padding:84px 0 34px}
 .thd{text-align:center;padding:0 22px 6px}.thd h1{font-size:27px;line-height:1.12;font-weight:400}.thd h1 i{color:#E8C58A}.thd p{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-top:12px}
@@ -81,6 +81,35 @@ br.m{display:none}
 .sn{display:inline-block;margin-bottom:6px;font:700 9px "DM Sans";letter-spacing:.2em;text-transform:uppercase;background:#120806;color:#E8C58A;padding:4px 9px;border-radius:999px}.hint{text-align:center;font-size:12px;opacity:.5;margin-top:24px;letter-spacing:.1em}
 .top{position:absolute}
 }
+
+@media(min-width:821px){
+.split{display:none!important}
+.tix{display:block;position:relative;min-height:100vh;padding:110px 40px 50px;color:#F6EDE3;background:#2B1A12;overflow:hidden}
+.tix::before{content:"";position:absolute;inset:-30px;background:url(foto-velas.jpg) center/cover;filter:blur(14px) brightness(.32) saturate(.9);z-index:0}
+.tix>*{position:relative;z-index:1}
+.thd{text-align:center}.thd h1{font-size:clamp(34px,3.3vw,48px);line-height:1.1;max-width:900px;margin:0 auto}.thd h1 i{color:#E8C58A}.thd p{font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-top:14px}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,330px));justify-content:center;column-gap:40px;align-content:start}
+.thd,.hint{grid-column:1/-1}
+.tk{margin-top:46px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 22px 50px rgba(0,0,0,.5);transition:transform .3s}
+.tf{transform:rotate(-2deg);background:#F6EDE3;color:#2B1A12}.ta{transform:rotate(1deg) translateY(14px);background:#9E3B22;color:#F6EDE3}.tc{transform:rotate(-1deg);background:linear-gradient(135deg,#E8C58A,#C9A15E);color:#120806}
+.tf:hover,.ta:hover{transform:rotate(0) translateY(-10px)}
+.tk .ph{height:240px;flex:none}.tk .ph img{width:100%;height:100%;object-fit:cover;display:block}.im-m{display:none!important}
+.tk .bd{flex:1;display:flex;flex-direction:column;padding:22px 26px 24px;border-top:2px dashed rgba(43,26,18,.35);position:relative}.ta .bd{border-color:rgba(246,237,227,.45)}
+.tk .bd::before,.tk .bd::after{content:"";position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:#1f130d}.tk .bd::before{left:-12px}.tk .bd::after{right:-12px}
+.tkk{font:700 10px "DM Sans";letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.tk h2{font-size:36px;line-height:1;margin:8px 0}.tf h2 i{color:#9E3B22}.ta h2 i{color:#F6D9B8}.tc h2 i{color:#5a3a10}
+.tk em{font-family:"DM Serif Display",serif;font-size:18px;display:block;opacity:.85}
+.tk .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:22px}.tk .no{font-family:"DM Serif Display",serif;font-size:16px;opacity:.5}
+.tk .go{font:700 14px "DM Sans";padding:11px 18px;border-radius:999px;border:0;background:#2B1A12;color:#F6EDE3}.ta .go{background:#F6EDE3;color:#9E3B22}
+.sn{display:inline-block;align-self:flex-start;margin-bottom:8px;font:700 9.5px "DM Sans";letter-spacing:.2em;text-transform:uppercase;background:#120806;color:#E8C58A;padding:5px 10px;border-radius:999px}
+.tc .ft{display:none}.tav{display:block;margin-top:16px}
+.tav .al{display:block;font:700 12px "DM Sans";color:#5a3a10;margin-bottom:8px}.tav .row{display:flex;background:rgba(255,255,255,.45);border:1px solid rgba(18,8,6,.35);border-radius:999px;padding:4px}
+.tav input{flex:1;min-width:0;background:none;border:0;outline:0;color:#120806;font:14px "DM Sans";padding:8px 12px}.tav input::placeholder{color:rgba(18,8,6,.5)}
+.tav button{border:0;border-radius:999px;background:#120806;color:#E8C58A;font:700 13px "DM Sans";padding:9px 16px;cursor:pointer}
+.tav .pv{display:block;font-size:11px;opacity:.7;margin-top:8px}.tav .pv a{color:inherit}.tav .ok{display:block;font-size:14px;margin-top:10px}.tav .ok[hidden]{display:none}
+.hint{text-align:center;font-size:13px;opacity:.5;letter-spacing:.12em;margin-top:44px}
+}
+@media(max-width:820px){.im-d{display:none!important}}
 </style></head><body>
 <header class="top"><span class="logo" role="img" aria-label="The Vibes Experience Club"></span></header>
 <main>
@@ -89,9 +118,9 @@ br.m{display:none}
 <div class="thd"><h1 class="serif">Planes originales para <i>conocer gente nueva</i> y descubrir nuevos rincones en Barcelona</h1><p>Elige tu entrada</p></div>
 <a class="tk tf" href="family.html"><div class="ph"><img src="k-hero.jpg" alt="Taller creativo para niños"></div><div class="bd"><div class="tkk">Taller + vermut</div><h2 class="serif">The Vibes <i>Family</i></h2><em>Ellos crean, vosotros conectáis.</em><div class="ft"><span class="no">Nº 001</span><span class="go">Ver →</span></div></div></a>
 <a class="tk ta" href="atelier.html"><div class="ph"><img src="portada.jpg" alt="Taller y cena"></div><div class="bd"><div class="tkk">Taller + cena</div><h2 class="serif">The Vibes <i>Atelier</i></h2><em>Di hola a conocer gente nueva.</em><div class="ft"><span class="no">Nº 002</span><span class="go">Ver →</span></div></div></a>
-<div class="tk tc"><div class="ph"><img src="cine-palomitas.jpg" alt="Cine y cena"></div><div class="bd"><b class="sn">Próximamente</b><div class="tkk">Película + cena</div><h2 class="serif">The Vibes <i>Cinema</i></h2><em>Mira la película, saborea la historia.</em><div class="ft"><span class="no">Nº 003</span><button type="button" class="go" onclick="this.closest('.tk').classList.add('open')">Avisadme</button></div>
+<div class="tk tc"><div class="ph"><img src="cinema-portada.jpg" alt="Sala de cine con mesas"></div><div class="bd"><b class="sn">Próximamente</b><div class="tkk">Película + cena</div><h2 class="serif">The Vibes <i>Cinema</i></h2><em>Mira la película, saborea la historia.</em><div class="ft"><span class="no">Nº 003</span><button type="button" class="go" onclick="this.closest('.tk').classList.add('open')">Avisadme</button></div>
 <form class="avisa tav"><span class="al">Te avisamos cuando abramos</span><div class="row"><input type="email" name="email" placeholder="Tu email" required aria-label="Tu email"><button type="submit">Enviar</button></div><small class="pv">Solo para avisarte. <a href="privacidad.html">Privacidad</a></small><span class="ok" hidden>¡Apuntado! Te avisaremos.</span></form></div></div>
-<p class="hint">Toca una entrada para entrar</p>
+<p class="hint"><span class="hm">Toca</span><span class="hd2">Elige</span> una entrada para entrar</p>
 </section>
 <section class="split">
 <div class="intro"><h1>Planes originales para <br class="m"><i>conocer gente nueva</i> <br class="d">y descubrir <br class="m">nuevos rincones en Barcelona</h1></div>
@@ -107,7 +136,7 @@ br.m{display:none}
   <span class="btn">Descubrir →</span></div></a>
  <div class="side s3" aria-disabled="true"><img src="cinema-portada.jpg" alt="Película y cena temática en Barcelona"><div class="in"><span class="soon">Próximamente</span>
   <div class="k">Película + cena temática · Barcelona</div><h2>The Vibes<br><i>Cinema</i></h2>
-  <p><b class="hola h3c">Mira la película, saborea la historia.</b> Ves una película y cenas los platos inspirados en ella, en una mesa con otros amantes del cine.</p>
+  <p><b class="hola h3c">Mira la película, saborea la historia.</b> Ves una película y cenas los platos inspirados en ella, en una mesa con otros amantes del cine.</p><form class="avisa" id="avisa"><span class="al">Apúntate y te avisamos cuando abramos.</span><div class="row"><input type="email" name="email" placeholder="Tu email" required aria-label="Tu email"><button type="submit">Avisadme</button></div><small class="pv">Solo te escribiremos para avisarte. <a href="privacidad.html">Privacidad</a></small><span class="ok" hidden>¡Apuntado! Te avisaremos cuando abramos.</span></form>
 </div></div>
 </section>
 
