@@ -115,12 +115,18 @@ section{padding:72px 0}
 .tr{grid-template-columns:1fr 1fr}
 .ticket{grid-template-columns:1fr}.ts{border-left:0;border-top:2px dashed rgba(43,26,18,.3);padding:24px}.fg{grid-template-columns:1fr}.tm{padding:28px 22px}
 }
+.top{position:fixed!important;top:0;left:0;right:0;z-index:50;display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 36px!important;transition:background .3s,padding .3s,box-shadow .3s}
+.top .nl{justify-self:start;display:flex;gap:26px}.top .nr{justify-self:end;display:flex;gap:26px}
+.top .logo{justify-self:center;grid-column:2}.top .nr{grid-column:3}
+.top.on{background:rgba(43,26,18,.94);backdrop-filter:blur(6px);padding:10px 36px!important;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.top.on .logo i{width:140px}
+.hin{padding-top:120px}
+@media(max-width:900px){.top{padding:14px 18px!important;grid-template-columns:1fr auto 1fr}.top .nl,.top .nr{display:none!important}.top.on{padding:10px 18px!important}.top.on .logo i{width:110px}.hin{padding-top:100px}}
 </style></head><body>
 
 <header class="hero">
  <img src="k-hero.jpg" alt="Niños en un taller creativo en Barcelona">
- <div class="top"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>KIDS</b></a>
-  <nav><a href="#como">Cómo funciona</a><a href="#grupos">Grupos</a><a href="#talleres">Talleres</a><a href="#preguntas">Preguntas</a></nav></div>
+ <div class="top" id="topbar"><nav class="nl"><a href="#grupos">Grupos</a><a href="#como">Cómo funciona</a></nav><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>KIDS</b></a><nav class="nr"><a href="#talleres">Talleres</a><a href="#reservar">Reservar</a></nav></div>
  <div class="hin">
   <span class="k">Talleres creativos para niños · Barcelona</span>
   <h1 class="serif">The Vibes <i>Kids</i></h1>
@@ -139,7 +145,7 @@ section{padding:72px 0}
  <div class="why">
   <div class="w"><img src="k-t4.jpg" alt="" loading="lazy" style="object-position:35% 50%"><div class="n">01</div><h3>Crean algo con sus manos</h3><p>Cada taller termina con algo hecho por ellos que se llevan a casa.</p></div>
   <div class="w"><img src="k-barro.jpg" alt="" loading="lazy" style="object-position:55% 50%"><div class="n">02</div><h3>Un plan sin pantallas</h3><p>Hora y media de crear, imaginar y compartir mesa con otros niños.</p></div>
-  <div class="w"><img src="k-estudio.jpg" alt="" loading="lazy" style="object-position:40% 60%"><div class="n">03</div><h3>Un rato de calidad</h3><p>Ellos lo pasan en grande y vosotros descansáis, sin culpa y en buena compañía.</p></div>
+  <div class="w"><img src="k-calidad.jpg" alt="" loading="lazy" style="object-position:50% 60%"><div class="n">03</div><h3>Un rato de calidad</h3><p>Ellos lo pasan en grande y vosotros descansáis, sin culpa y en buena compañía.</p></div>
  </div>
 </div></section>
 
@@ -242,4 +248,5 @@ fetch('https://formsubmit.co/ajax/thevibesexperienceclub@gmail.com',{method:'POS
 .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;ok.textContent='¡Gracias, '+n+'! Te escribimos para confirmar la plaza.';f.reset();})
 .catch(()=>{ok.innerHTML='No se ha podido enviar. Escríbenos por <a href="https://wa.me/34616094587">WhatsApp</a>.'}).finally(()=>{b.disabled=false});});})();
 </script>
+<script>(function(){var t=document.getElementById('topbar');function f(){t.classList.toggle('on',scrollY>40)}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body></html>
