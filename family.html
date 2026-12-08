@@ -71,7 +71,8 @@ section{padding:64px 0}
 .g dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:15.5px}
 .g dt{font:700 11px "DM Sans";letter-spacing:.2em;text-transform:uppercase;opacity:.6;padding-top:3px}
 /* talleres */
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:54px}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.tl::-webkit-scrollbar{display:none}.tl>*{scroll-snap-align:start}
+.tnav{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}.tnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--o);background:transparent;color:var(--o);font-size:20px;cursor:pointer}.tnav button:hover{background:var(--o);color:#fff}
 .tph{width:100%;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,var(--duck),#d9a86a);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}.tph span{font-family:"DM Serif Display",serif;font-size:30px;color:var(--o);line-height:1.1}
 .t img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
 .t .m{font:700 11px "DM Sans";letter-spacing:.24em;text-transform:uppercase;color:var(--o);margin-top:18px;display:block}
@@ -110,8 +111,8 @@ footer .logo{justify-content:center;margin-bottom:14px}footer p{opacity:.7;font-
 .hin{padding:0 22px 60px}.hin p{font-size:16px}
 .hero::after{background:linear-gradient(0deg,rgba(43,26,18,.9),rgba(43,26,18,.45) 60%,rgba(43,26,18,.2))}
 section{padding:44px 0}
-.why,.tl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.why>*,.tl>*{scroll-snap-align:start}
+.tl{grid-auto-columns:72%}.why{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.why>*{scroll-snap-align:start}
 .howg{grid-template-columns:1fr;gap:34px}.howg img{aspect-ratio:4/3}
 .par{min-height:620px;padding:70px 0}.par::after{background:rgba(43,26,18,.72)}
 .grp{grid-template-columns:1fr}.g{grid-template-columns:1fr}.g img{min-height:0;aspect-ratio:4/3}
@@ -206,7 +207,8 @@ section{padding:44px 0}
  <span class="k">Un taller distinto cada mes</span>
  <h2 class="h2 serif">Lo que van a <i>crear</i></h2>
  <p class="lead">Cambiamos de taller para que siempre haya algo nuevo que descubrir.</p>
- <div class="tl">
+ <div class="tnav"><button type="button" aria-label="Anterior" onclick="var t=document.getElementById('tlc');t.scrollBy({left:-t.clientWidth,behavior:'smooth'})">←</button><button type="button" aria-label="Siguiente" onclick="var t=document.getElementById('tlc');t.scrollBy({left:t.clientWidth,behavior:'smooth'})">→</button></div>
+ <div class="tl" id="tlc">
   <div class="t"><img src="k-t1.jpg" alt="" loading="lazy"><span class="m">Cerámica</span><h3>Figuras pintadas</h3><p>Pintan su propia figura de escayola con colores y pinceles.</p></div>
   <div class="t"><img src="k-pulsera.jpg" alt="" loading="lazy" style="object-position:70% 50%"><span class="m">Bisutería</span><h3>Pulseras con su nombre</h3><p>Cuentas, letras y estrellas para crear su pulsera única.</p></div>
   <div class="t"><img src="k-t3.jpg" alt="" loading="lazy"><span class="m">Pintura</span><h3>Su primer lienzo</h3><p>Pintan un cuadro de verdad en un lienzo para colgar en casa.</p></div>
