@@ -7,9 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:"DM Sans",sans-serif;background:#120806;color:#F3E7D7}
-.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:26px}
-.logo{width:200px;aspect-ratio:880/217;background:#F6EDE3;-webkit-mask:url(logo-wide.png) center/contain no-repeat;mask:url(logo-wide.png) center/contain no-repeat}
-.split{display:flex;height:100vh;min-height:620px}
+.top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:center;padding:28px 26px 0}
+.logo{width:190px;aspect-ratio:880/217;background:#F6EDE3;-webkit-mask:url(logo-wide.png) center/contain no-repeat;mask:url(logo-wide.png) center/contain no-repeat}
+.split{display:flex;height:100vh;min-height:700px;position:relative}
 .side{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;text-decoration:none;color:inherit;transition:flex .6s cubic-bezier(.2,.7,.2,1)}
 .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .side:hover{flex:1.35}.side:hover img{transform:scale(1.04)}
@@ -26,32 +26,35 @@
 .btn{display:inline-block;font:700 15px "DM Sans";padding:14px 28px;border-radius:999px}
 .s1 .btn{background:#F6EDE3;color:#9E3B22}.s2 .btn{background:#F6EDE3;color:#2B1A12}
 .mid{position:absolute;z-index:4;left:50%;top:36%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#F6EDE3;color:#9E3B22;display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.intro{background:#F6EDE3;color:#2B1A12;text-align:center;padding:90px 22px}
-.intro h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(34px,4vw,52px);color:#9E3B22;line-height:1.1;max-width:780px;margin:0 auto 18px}
-.intro p{max-width:640px;margin:0 auto;font-size:17px;line-height:1.65}
-@media(max-width:820px){.split{height:100svh;min-height:640px}.side:hover{flex:1}.top{padding:16px}.logo{width:150px}
+.intro{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff;text-align:center;padding:120px 22px 140px;background:linear-gradient(180deg,rgba(20,10,6,.78),rgba(20,10,6,.45) 60%,transparent);pointer-events:none}
+.intro h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(28px,3vw,44px);color:#fff;line-height:1.12;max-width:1100px;margin:0 auto 14px}.intro h1 i{color:#E8C58A}
+.intro p{max-width:900px;margin:0 auto;font-size:16px;line-height:1.6;opacity:.92}
+@media(max-width:820px){.split{flex-direction:column;height:auto;min-height:0}.intro{position:relative;background:#2B1A12;padding:66px 20px 22px}.intro h1{font-size:23px;margin:0}.intro h1 br.d{display:none}.intro h1 br.m{display:inline}.intro p{display:none}main{display:flex;flex-direction:column;min-height:calc(100svh - 62px)}.split{flex:1!important}.side{flex:1;height:auto;min-height:210px;align-items:center}.side::after{background:linear-gradient(90deg,rgba(43,26,18,.88),rgba(43,26,18,.25))!important}.s1::after{background:linear-gradient(90deg,rgba(110,36,18,.9),rgba(110,36,18,.25))!important}.in{padding:0 22px}.in h2{font-size:32px;margin:6px 0 8px}.meta{display:none}.in p{display:block;font-size:0!important;margin:0;max-width:none}.hola{display:block;font-size:17px!important;margin:0 0 12px}.k{font-size:9.5px!important;letter-spacing:.16em}.btn{font-size:13px;padding:10px 18px}.side:hover{flex:1}.top{padding:16px}.logo{width:150px}
 .in{padding:0 14px 34px}.k{font-size:8.5px;letter-spacing:.1em}.s1 img{object-position:78% 50%}.in h2{font-size:34px;margin:10px 0 10px}
 .hola{font-size:17px!important}.in p{font-size:13px;line-height:1.45}
 .meta{gap:5px;margin:12px 0 16px;flex-direction:column;align-items:flex-start}.meta span{font-size:11px;padding:4px 9px}
 .btn{font-size:13px;padding:11px 18px}.mid{top:38%;width:46px;height:46px;font-size:17px}}
 .hola{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-style:italic;font-size:clamp(22px,2vw,28px);color:#F6D9B8;margin-bottom:6px;line-height:1.2}
 .h2c{color:#E8C58A}
+br.m{display:none}
 </style></head><body>
 <header class="top"><span class="logo" role="img" aria-label="The Vibes Experience Club"></span></header>
 <main>
+
 <section class="split">
+<div class="intro"><h1>Planes originales para <br class="m"><i>conocer gente nueva</i> <br class="d">y descubrir <br class="m">nuevos rincones en Barcelona</h1><p>The Vibes Experience organiza experiencias en grupo pequeño en rincones con encanto de la ciudad: talleres creativos con cena para conocer gente nueva y talleres para niños mientras los padres conectan con otras familias. Elige tu plan y reserva tu plaza.</p></div>
  <a class="side s2" href="kids.html"><img src="k-hero.jpg" alt="Talleres creativos para niños en Barcelona"><div class="in">
   <div class="k">Talleres para niños · Barcelona</div><h2>The Vibes<br><i>Kids</i></h2>
-  <p><b class="hola h2c">Ellos crean, vosotros conectáis.</b> Talleres creativos sin pantallas para ellos y una mesa para que los padres conozcan a otras familias.</p>
-  <div class="meta"><span>Sábados</span><span>De 3 a 12 años</span><span>Máx. 10 niños</span></div>
+  <p><b class="hola h2c">Ellos crean, vosotros conectáis.</b> Taller creativo para los niños + vermut o merienda para los papis, que conocen a otras familias.</p>
+  <div class="meta"><span>Fines de semana</span><span>De 4 a 7 y de 8 a 12 años</span><span>Máx. 10 niños</span></div>
   <span class="btn">Descubrir →</span></div></a>
  <a class="side s1" href="atelier.html"><img src="portada.jpg" alt="Taller creativo y cena en Barcelona"><div class="in">
   <div class="k">Taller + cena · Barcelona</div><h2>The Vibes<br><i>Atelier</i></h2>
   <p><b class="hola">Di hola a conocer gente nueva.</b> Crea algo con tus manos y cena en un restaurante sorpresa, solo o con amigos.</p>
   <div class="meta"><span>19:30 – 23:00</span><span>Máx. 16 personas</span><span>65 €</span></div>
   <span class="btn">Descubrir →</span></div></a>
- <span class="mid">o</span>
+ 
 </section>
-<section class="intro"><h1>Planes originales para descubrir la Barcelona que aún no conoces</h1><p>The Vibes Experience organiza experiencias en grupo pequeño en rincones con encanto de la ciudad: talleres creativos con cena para conocer gente nueva y talleres para niños mientras los padres conectan con otras familias. Elige tu plan y reserva tu plaza.</p></section>
+
 </main>
 <footer style="background:#2B1A12;color:#F6EDE3;text-align:center;padding:28px 20px;font-size:13px"><a href="aviso-legal.html" style="color:inherit">Aviso legal</a> · <a href="privacidad.html" style="color:inherit">Privacidad</a> · <a href="cookies.html" style="color:inherit">Cookies</a> · <a href="https://www.instagram.com/thevibesexperience/" style="color:inherit">Instagram</a></footer></body></html>
