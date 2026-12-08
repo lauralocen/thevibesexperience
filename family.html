@@ -124,21 +124,29 @@ section{padding:72px 0}
 @media(max-width:900px){.top{padding:14px 18px!important}.top .nl,.top .nr{display:none!important}.top.on{padding:10px 18px!important}.top.on .logo i{width:110px}.hin{padding-top:100px}}
 .tema{margin-top:22px;max-width:56ch;font-size:16px;line-height:1.6;padding:16px 20px;border-left:2px solid var(--duck);background:rgba(246,237,227,.08);opacity:.95}.tema b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;color:var(--duck);margin-bottom:4px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:600px;margin:4px 0 28px;border:1px solid rgba(255,255,255,.35);border-radius:10px;overflow:hidden;background:rgba(20,10,6,.35);backdrop-filter:blur(3px)}
-.duo>div{padding:16px 20px}.duo>div+div{border-left:1px solid rgba(255,255,255,.35)}
+.duo>a{padding:16px 20px;color:inherit;text-decoration:none;display:block;transition:background .2s}.duo>a:hover{background:rgba(255,255,255,.08)}.duo>a+a{border-left:1px solid rgba(255,255,255,.35)}
 .duo span{display:block;font:700 10.5px "DM Sans";letter-spacing:.24em;text-transform:uppercase;color:var(--duck);margin-bottom:6px}
 .duo b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;line-height:1.1;margin-bottom:4px}
 .duo small{font-size:14px;opacity:.85;line-height:1.4;display:block}
-@media(max-width:900px){.duo b{font-size:19px}.duo>div{padding:12px 14px}.duo small{font-size:12.5px}}
+@media(max-width:900px){.duo b{font-size:19px}.duo>a{padding:12px 14px}.duo small{font-size:12.5px}}
+.duo i.ar{font-style:normal;color:var(--duck);margin-left:4px}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.tm2{background:#fff;border-radius:10px;padding:26px 24px;border:1px solid rgba(43,26,18,.08)}
+.tm2 .n{font-family:"DM Serif Display",serif;font-size:20px;color:var(--o)}
+.tm2 h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;line-height:1.1;margin:8px 0 8px}
+.tm2 p{font-size:15px;opacity:.8}
+.bebe{margin-top:18px;font-size:16px;opacity:.95}.bebe b{color:var(--duck)}
+@media(max-width:900px){.temas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.temas>*{scroll-snap-align:start}.tm2 h3{font-size:23px}}
 </style></head><body>
 
 <header class="hero">
  <img src="k-hero.jpg" alt="Niños en un taller creativo en Barcelona">
- <div class="top" id="topbar"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>FAMILY</b></a><nav class="nr"><a href="#grupos">Grupos</a><a href="#como">Cómo funciona</a><a href="#talleres">Talleres</a><a href="#preguntas">Preguntas</a><a class="nb" href="#reservar">Reservar</a></nav></div>
+ <div class="top" id="topbar"><a class="logo" href="./"><i role="img" aria-label="The Vibes"></i><b>FAMILY</b></a><nav class="nr"><a href="#grupos">Grupos</a><a href="#como">Cómo funciona</a><a href="#padres">Padres</a><a href="#talleres">Talleres</a><a href="#preguntas">Preguntas</a><a class="nb" href="#reservar">Reservar</a></nav></div>
  <div class="hin">
   <span class="k">Taller para niños + vermut para padres · Barcelona</span>
   <h1 class="serif">The Vibes <i>Family</i></h1>
   <div class="tag">Ellos crean, vosotros conectáis.</div>
-  <div class="duo"><div><span>Para ellos</span><b>Taller creativo</b><small>Sin pantallas, con monitoras y en grupos de 10.</small></div><div><span>Para vosotros</span><b>Vermut con otras familias</b><small>Tema del día y expertos invitados.</small></div></div>
+  <div class="duo"><a href="#talleres"><span>Para ellos</span><b>Taller creativo<i class="ar">→</i></b><small>Sin pantallas, con monitoras y en grupos de 10.</small></a><a href="#padres"><span>Para vosotros</span><b>Vermut con otras familias<i class="ar">→</i></b><small>Tema del día y expertos invitados.</small></a></div>
   <div class="ctas"><a class="btn w" href="#reservar">Reservar plaza</a><a class="btn l" href="#como">Cómo funciona</a></div>
   <div class="chips"><span>Fines de semana</span><span>De 4 a 7 y de 8 a 12 años</span><span>Máx. 10 niños</span></div>
  </div>
@@ -151,7 +159,7 @@ section{padding:72px 0}
  <div class="why">
   <div class="w"><img src="k-t4.jpg" alt="" loading="lazy" style="object-position:35% 50%"><div class="n">01</div><h3>Crean algo con sus manos</h3><p>Cada taller termina con algo hecho por ellos que se llevan a casa.</p></div>
   <div class="w"><img src="k-barro.jpg" alt="" loading="lazy" style="object-position:55% 50%"><div class="n">02</div><h3>Un plan sin pantallas</h3><p>Hora y media de crear, imaginar y compartir mesa con otros niños.</p></div>
-  <div class="w"><img src="k-calidad.jpg" alt="" loading="lazy" style="object-position:50% 60%"><div class="n">03</div><h3>Un rato de calidad</h3><p>Ellos lo pasan en grande y vosotros descansáis, sin culpa y en buena compañía.</p></div>
+  <div class="w"><img src="k-padres.jpg" alt="Padres charlando en The Vibes Family" loading="lazy" style="object-position:58% 50%"><div class="n">03</div><h3>Conocéis a otras familias</h3><p>Mientras ellos crean, vosotros tomáis algo con calma y hacéis tribu con otros padres.</p></div>
  </div>
 </div></section>
 
@@ -160,8 +168,8 @@ section{padding:72px 0}
  <h2 class="h2 serif">Cada edad, <i>su momento</i></h2>
  <p class="lead">Separamos a los niños por edades para que cada taller esté pensado para ellos.</p>
  <div class="grp">
-  <div class="g"><img src="k-caras.jpg" alt="" loading="lazy" style="object-position:40% 50%"><div class="b"><span class="k">Pequeños</span><h3>De 4 a <i>7 años</i></h3><dl><dt>Cuándo</dt><dd>Fin de semana por la mañana</dd><dt>Horario</dt><dd>10:30 – 12:00</dd><dt>Incluye</dt><dd>Taller creativo + pintacaras</dd><dt>Grupo</dt><dd>Máximo 10 niños</dd></dl></div></div>
-  <div class="g"><img src="k-mayores.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="b"><span class="k">Mayores</span><h3>De 8 a <i>12 años</i></h3><dl><dt>Cuándo</dt><dd>Sábado por la tarde</dd><dt>Horario</dt><dd>17:00 – 18:30</dd><dt>Incluye</dt><dd>Taller creativo</dd><dt>Grupo</dt><dd>Máximo 10 niños</dd></dl></div></div>
+  <div class="g"><img src="k-caras.jpg" alt="" loading="lazy" style="object-position:40% 50%"><div class="b"><span class="k">Pequeños</span><h3>De 4 a <i>7 años</i></h3><dl><dt>Cuándo</dt><dd>Fin de semana por la mañana</dd><dt>Horario</dt><dd>10:30 – 12:00</dd><dt>Incluye</dt><dd>Taller creativo + pintacaras</dd><dt>Grupo</dt><dd>Máximo 10 niños</dd><dt>Padres</dt><dd>Vermut, vino o refresco con aperitivo</dd></dl></div></div>
+  <div class="g"><img src="k-mayores.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="b"><span class="k">Mayores</span><h3>De 8 a <i>12 años</i></h3><dl><dt>Cuándo</dt><dd>Sábado por la tarde</dd><dt>Horario</dt><dd>17:00 – 18:30</dd><dt>Incluye</dt><dd>Taller creativo</dd><dt>Grupo</dt><dd>Máximo 10 niños</dd><dt>Padres</dt><dd>Merienda o café</dd></dl></div></div>
  </div>
 </div></section>
 
@@ -179,17 +187,30 @@ section{padding:72px 0}
  </div>
 </div></section>
 
-<section class="par">
+<section class="par" id="padres">
  <img src="k-t2.jpg" alt="" loading="lazy">
  <div class="wrap">
   <span class="k">Para los padres</span>
   <h2 class="serif">Mientras ellos crean, <i>tú también haces tribu</i></h2>
   <p>Ser padre o madre a veces es solitario. En The Vibes Family tienes tu propia mesa para tomar algo con calma y conocer a otras familias con tus mismas inquietudes, mientras tus hijos están a un paso.</p>
+  <p class="bebe"><b>Por la mañana:</b> vermut, vino o refresco con aperitivo. <b>Por la tarde:</b> merienda o café.</p>
   <div class="tema"><b>Cada encuentro, un tema distinto sobre la mesa.</b> Algunos días lo abren expertos invitados (educadoras, nutricionistas, psicólogas…) con una charla breve y cercana. Después, vermut y conversación con otras familias.</div>
  </div>
 </section>
 
-
+<section id="temas"><div class="wrap">
+ <span class="k">Para los padres · Un tema distinto cada encuentro</span>
+ <h2 class="h2 serif">De qué <i>hablaremos</i></h2>
+ <p class="lead">Temas de los que todos los padres hablamos, con calma y sin juicios. Algunos encuentros los abre una experta invitada con una charla breve.</p>
+ <div class="temas">
+  <div class="tm2"><div class="n">01</div><h3>Rabietas y emociones</h3><p>Qué hacer cuando todo explota y cómo acompañarles sin perder los nervios.</p></div>
+  <div class="tm2"><div class="n">02</div><h3>Pantallas en casa</h3><p>Cuánto, cuándo y cómo poner límites sin que sea una guerra.</p></div>
+  <div class="tm2"><div class="n">03</div><h3>Comer sin batallas</h3><p>Ideas para que la hora de comer deje de ser una negociación.</p></div>
+  <div class="tm2"><div class="n">04</div><h3>Dormir mejor</h3><p>Rutinas de noche que funcionan, para ellos y para vosotros.</p></div>
+  <div class="tm2"><div class="n">05</div><h3>Hermanos y celos</h3><p>Cómo gestionar las peleas y que cada uno tenga su espacio.</p></div>
+  <div class="tm2"><div class="n">06</div><h3>Conciliar</h3><p>Trabajo, casa y crianza: trucos reales de otras familias.</p></div>
+ </div>
+</div></section>
 
 <section class="trust" id="talleres" style="background:var(--paper)"><div class="wrap">
  <span class="k">Un taller distinto cada mes</span>
@@ -205,7 +226,7 @@ section{padding:72px 0}
 
 <section class="res" id="reservar"><div class="wrap center">
  <span class="k">Plazas limitadas · 10 niños por grupo</span>
- <h2 class="h2 serif">Reserva su <i>plaza</i></h2>
+ <h2 class="h2 serif">Reservad vuestra <i>plaza</i></h2>
  <form class="ticket" id="kform" novalidate style="text-align:left">
   <div class="tm"><div class="fg">
    <div><label class="l" for="knom">Nombre del padre/madre</label><input id="knom" name="nombre" autocomplete="name"></div>
@@ -227,7 +248,10 @@ section{padding:72px 0}
  <h2 class="h2 serif">Preguntas <i>frecuentes</i></h2>
  <div class="faq" style="text-align:left">
   <details><summary>¿Tengo que quedarme durante el taller?</summary><p>Sí, los padres os quedáis en el mismo espacio, en vuestra mesa aparte, tomando algo y conociendo a otras familias. Así estáis cerca si vuestro hijo os necesita.</p></details>
-  <details><summary>¿Qué incluye la plaza?</summary><p>Para los niños, hora y media de taller creativo con todos los materiales y lo que crean para llevárselo a casa. Para los padres, vermut con otras familias y el tema del día. Los pequeños (de 4 a 7 años) terminan además con su sesión de pintacaras.</p></details>
+  <details><summary>¿Qué incluye la plaza?</summary><p>Para los niños, hora y media de taller creativo con todos los materiales y lo que crean para llevárselo a casa. Para los padres, vermut, vino o refresco con aperitivo por la mañana (merienda o café por la tarde), con otras familias y el tema del día. Los pequeños (de 4 a 7 años) terminan además con su sesión de pintacaras.</p></details>
+  <details><summary>¿Qué se toma en la mesa de padres?</summary><p>Por la mañana, vermut, vino o refresco con aperitivo. Por la tarde, merienda o café.</p></details>
+  <details><summary>¿Puedo venir aunque no conozca a nadie?</summary><p>¡Claro! De eso se trata. La mesa de padres y el tema del día rompen el hielo, y en un rato estarás charlando con otras familias.</p></details>
+  <details><summary>¿Puede venir solo uno de los dos?</summary><p>Sí, podéis venir uno o los dos, como os vaya mejor.</p></details>
   <details><summary>¿Cuántos niños hay por grupo?</summary><p>Como máximo 10 niños por grupo, separados por edades (de 4 a 7 y de 8 a 12 años), con monitoras que les acompañan todo el rato.</p></details>
   <details><summary>¿Y si mi hijo tiene alergias?</summary><p>Indícalo al reservar y adaptamos los materiales para que pueda disfrutar igual que el resto.</p></details>
  </div>
